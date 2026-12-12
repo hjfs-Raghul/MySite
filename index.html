@@ -10,7 +10,13 @@
   html,body{height:100%;overflow:hidden}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#8ecae6;color:var(--ink)}
   /* full-screen wallpaper scene */
-  svg.scene{position:fixed;inset:0;display:block;width:100vw;height:100vh;height:100dvh;font-family:"Trebuchet MS",system-ui,sans-serif}
+  svg.scene{position:fixed;inset:0;display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;font-family:"Trebuchet MS",system-ui,sans-serif}
+  .hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(28,31,39,.82);color:#fff;padding:7px 16px;border-radius:999px;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+  .hint.gone{opacity:0}
+  .plane{animation:planeFly 34s linear infinite}
+  @keyframes planeFly{from{transform:translateX(-420px)}to{transform:translateX(1700px)}}
+  .prop{transform-box:fill-box;transform-origin:center;animation:prop .12s linear infinite}
+  @keyframes prop{50%{transform:scaleY(.25)}}
   .badge{position:fixed;top:12px;left:12px;z-index:5;background:rgba(28,31,39,.78);color:#cfd6e4;border-radius:999px;padding:6px 14px;font-size:13px;font-family:ui-monospace,Menlo,monospace;backdrop-filter:blur(4px);pointer-events:none}
   .badge b{color:#ffd60a}
 
@@ -131,10 +137,11 @@
 </head>
 <body>
 <div class="badge">raghuls.website · <b>COMING SOON</b></div>
+<div class="hint" id="hint">↔ Drag to look around the site</div>
 
   <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raghul's Website shown as a building under construction with an animated crew">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="700">
         <stop offset="0" stop-color="#5fb0e8"/><stop offset="1" stop-color="#d4f0fb"/>
       </linearGradient>
       <pattern id="stripes" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -147,7 +154,7 @@
     </defs>
 
     <!-- sky, sun, clouds -->
-    <rect width="1200" height="700" fill="url(#sky)"/>
+    <rect x="-1500" y="-1200" width="4200" height="1900" fill="url(#sky)"/>
     <g transform="translate(110,95)">
       <g class="sunrays" stroke="#ffd166" stroke-width="4" stroke-linecap="round" id="rays"></g>
       <circle r="34" fill="#ffd166"/><circle r="26" fill="#ffe08a"/>
@@ -157,12 +164,26 @@
     <g class="cloud" style="animation-duration:60s;animation-delay:-30s"><use href="#cloudShape" transform="translate(0,45) scale(.7)" opacity=".9"/></g>
     <g class="cloud" style="animation-duration:110s;animation-delay:-80s"><use href="#cloudShape" transform="translate(0,185) scale(1)" opacity=".8"/></g>
 
+    <!-- extra high sky (visible on tall phone screens): clouds + banner plane -->
+    <g class="cloud" style="animation-duration:85s;animation-delay:-20s"><use href="#cloudShape" transform="translate(0,-45) scale(1.1)" opacity=".9"/></g>
+    <g class="cloud" style="animation-duration:120s;animation-delay:-70s"><use href="#cloudShape" transform="translate(0,-175) scale(.9)" opacity=".85"/></g>
+    <g class="plane"><g transform="translate(0,-115)">
+      <line x1="-26" y1="1" x2="-52" y2="6" stroke="#555" stroke-width="1.2"/>
+      <rect x="-346" y="-8" width="294" height="30" rx="3" fill="#fff" stroke="#e63946" stroke-width="2"/>
+      <text x="-199" y="13" text-anchor="middle" font-size="14" font-weight="800" fill="#1f3b73" textLength="268" lengthAdjust="spacingAndGlyphs">Raghul's Website · COMING SOON</text>
+      <polygon points="-22,-2 -35,-15 -26,-15 -12,-2" fill="#c1121f"/>
+      <ellipse cx="0" cy="0" rx="26" ry="8" fill="#e63946"/>
+      <polygon points="-6,2 7,2 -1,17 -11,17" fill="#ffd166" stroke="#c9a227"/>
+      <circle cx="9" cy="-4" r="5" fill="#bde0fe"/>
+      <ellipse class="prop" cx="28" cy="0" rx="2.2" ry="12" fill="#444" opacity=".6"/>
+    </g></g>
+
     <!-- distant skyline -->
     <g id="skyline" fill="#b4d6e8"></g>
 
     <!-- ground -->
-    <rect y="600" width="1200" height="100" fill="#c9a46c"/>
-    <rect y="597" width="1200" height="6" fill="#8d6e45"/>
+    <rect x="-1500" y="600" width="4200" height="100" fill="#c9a46c"/>
+    <rect x="-1500" y="597" width="4200" height="6" fill="#8d6e45"/>
     <g id="gravel" fill="#a9855a"></g>
     <rect x="915" y="604" width="90" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4" opacity=".75"/>
     <text x="960" y="621" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" opacity=".85">LOADING ZONE</text>
@@ -347,7 +368,7 @@
   add($('skyline'), s);
 
   s = '';
-  for (let i = 0; i < 90; i++) s += `<circle cx="${rnd(0,1200).toFixed(0)}" cy="${rnd(608,698).toFixed(0)}" r="${rnd(1,2.6).toFixed(1)}"/>`;
+  for (let i = 0; i < 90; i++) s += `<circle cx="${rnd(-300,1500).toFixed(0)}" cy="${rnd(608,698).toFixed(0)}" r="${rnd(1,2.6).toFixed(1)}"/>`;
   add($('gravel'), s);
 
   // browser-window style windows
@@ -526,6 +547,60 @@
   [['html','#ff7a1a'],['css','#ef476f'],['js','#06d6a0'],['submit','#118ab2'],['nav','#8338ec']].forEach(([k,v],i) => {
     add($('actors'), `<g class="walkR" style="animation-duration:28s;animation-delay:${-i*5.6}s"><g transform="translate(0,688)"><g class="bob">${worker({vest:v, arms:'up', walk:true})}${items[k]}</g></g></g>`);
   });
+
+  /* ---------- responsive camera (desktop = whole site, mobile = pan around) ---------- */
+  const svgEl = document.querySelector('svg.scene'), hint = $('hint');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let camX = 0, camY = 0, Wv = 1200, Hv = 700, panRange = 0, panDir = 1, panPause = 0, dragging = false, camInit = false, dragX = 0;
+
+  function applyCam() {
+    svgEl.setAttribute('viewBox', `${camX.toFixed(1)} ${camY.toFixed(1)} ${Wv.toFixed(1)} ${Hv.toFixed(1)}`);
+    svgEl.style.cursor = panRange ? (dragging ? 'grabbing' : 'grab') : '';
+  }
+  function layout() {
+    const a = innerWidth / innerHeight;
+    if (a >= 1.5) { Hv = 700; Wv = Hv * a; }                                   // desktop / landscape
+    else { Wv = Math.min(1050, 520 + Math.max(0, a - 0.6) / 0.9 * 530); Hv = Wv / a; }   // phone / tablet portrait
+    camY = 700 - Hv;                                                          // ground stays at the bottom, extra sky on top
+    panRange = Math.max(0, 1200 - Wv);
+    if (!panRange) camX = (1200 - Wv) / 2;
+    else camX = camInit ? Math.min(panRange, Math.max(0, camX)) : Math.min(panRange, Math.max(0, 555 - Wv / 2));
+    camInit = true;
+    hint.style.display = panRange ? '' : 'none';
+    applyCam();
+  }
+  let lastT = performance.now();
+  function camLoop(now) {
+    const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+    if (panRange && !dragging && !reduceMotion) {
+      if (panPause > 0) panPause -= dt;
+      else {
+        camX += panDir * 22 * dt;
+        if (camX >= panRange) { camX = panRange; panDir = -1; }
+        if (camX <= 0) { camX = 0; panDir = 1; }
+        applyCam();
+      }
+    }
+    requestAnimationFrame(camLoop);
+  }
+  svgEl.addEventListener('pointerdown', e => {
+    if (!panRange) return;
+    dragging = true; dragX = e.clientX; hint.classList.add('gone');
+    try { svgEl.setPointerCapture(e.pointerId); } catch (_) {}
+    applyCam();
+  });
+  svgEl.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - dragX; dragX = e.clientX;
+    camX = Math.min(panRange, Math.max(0, camX - dx * Wv / innerWidth));
+    applyCam();
+  });
+  const endDrag = () => { if (dragging) { dragging = false; panPause = 3; applyCam(); } };
+  svgEl.addEventListener('pointerup', endDrag);
+  svgEl.addEventListener('pointercancel', endDrag);
+  addEventListener('resize', layout);
+  layout(); requestAnimationFrame(camLoop);
+  setTimeout(() => hint.classList.add('gone'), 7000);
 
   /* ---------- crane ---------- */
   const trolley = $('trolley'), cable = $('cable'), hook = $('hook'), load = $('load'), loadText = $('loadText');
