@@ -1,0 +1,148 @@
+{
+  "intro": "A journey told as a road. Scroll to follow it from school to today.",
+  "future": "",
+  "milestones": [
+    {
+      "id": "sslc-2012",
+      "period": "2012",
+      "type": "education",
+      "title": "Secondary School Leaving Certificate",
+      "org": "Devanga Higher Secondary School",
+      "summary": "Completed secondary school.",
+      "details": [],
+      "tags": []
+    },
+    {
+      "id": "hsc-2014",
+      "period": "2014",
+      "type": "education",
+      "title": "Higher Secondary Education",
+      "org": "Devanga Higher Secondary School",
+      "summary": "Completed higher secondary education.",
+      "details": [],
+      "tags": []
+    },
+    {
+      "id": "be-2018",
+      "period": "2018",
+      "type": "education",
+      "title": "Bachelor of Engineering",
+      "org": "Coimbatore Institute of Engineering and Technology",
+      "summary": "Graduated in 2018.",
+      "details": [
+        "Attended a C programming training by BYTS at the college (June and July 2017)."
+      ],
+      "tags": ["C"]
+    },
+    {
+      "id": "godb-2018",
+      "period": "May 2018 – Jan 2020",
+      "type": "work",
+      "title": "Software Engineer",
+      "org": "GoDB Tech",
+      "summary": "First job. Native Android development on an insurance app, learning how real software gets built.",
+      "details": [
+        "Started with training in basic web technologies.",
+        "MAGMA HDI (Oct 2018 – Jul 2019): a native Android app for motor and health insurance covering quotation, proposal and policy. Developed multiple modules individually and adapted to the existing code style quickly.",
+        "Traced and fixed more than 50 errors reported in the application by backtracking each issue.",
+        "Spent some days on the JSP and Servlets backend."
+      ],
+      "tags": ["Android", "Java", "JSP", "Servlets"]
+    },
+    {
+      "id": "fingo-2019",
+      "period": "Sep 2019 – Jan 2020",
+      "type": "project",
+      "title": "FinGo, owning an app end to end",
+      "org": "GoDB Tech · Aditya Birla SunLife Mutual Funds",
+      "summary": "A hybrid mobile app (Android, iPhone, iPad) for mutual fund investment, handled single-handedly.",
+      "details": [
+        "Handled the entire application alone: development, testing, release and support.",
+        "Handled native support for both Android and iOS, and the backend support in C#.",
+        "Worked with the client directly over calls.",
+        "Learned mutual fund concepts such as lumpsum, SIP and STP."
+      ],
+      "tags": ["Hybrid mobile", "C#", "Android", "iOS"]
+    },
+    {
+      "id": "hexaware-2020",
+      "period": "Feb 2020 – Apr 2022",
+      "type": "work",
+      "title": "Associate Software Engineer",
+      "org": "Hexaware",
+      "summary": "Moved into Java backend work on an insurance document platform for a Belgian client.",
+      "details": [
+        "Trained for 10 days in Java EE technologies, Spring and Spring Boot.",
+        "Belfius Insurance (Jul 2020 – Mar 2022): a backend Java DevOps application for generating and delivering documents for policy, claims and quotations. Stack: Java 8, Spring, Hibernate, Spring Batch, Maven, SonarQube, Jenkins, Oracle, Agile.",
+        "Picked up the basics of agile working as a full team player.",
+        "Completed Udemy courses in Spring and Hibernate, Spring Batch, JUnit and Mockito, Reactive Programming, Spring Boot and Microservices, and Flutter and Dart."
+      ],
+      "tags": ["Java 8", "Spring", "Hibernate", "Spring Batch", "Oracle", "Jenkins", "SonarQube"]
+    },
+    {
+      "id": "cognizant-2022",
+      "period": "Apr 2022 – present",
+      "type": "work",
+      "title": "Software Engineer",
+      "org": "Cognizant Technology Solutions",
+      "summary": "Current employer. Four client engagements so far, spanning reactive backends, test coverage, cloud data work and React UIs.",
+      "details": [
+        "Began with training in Java full stack with an Angular front end.",
+        "Verizon Prepay TrackFone (Jun – Dec 2022): an e-commerce application with a React JS UI and Spring Boot microservices backend. Learned the basics of React and built a small UI module; migrated two backend services to reactive Spring using Spring WebFlux."
+      ],
+      "tags": ["Spring Boot", "Spring WebFlux", "React JS", "Microservices"],
+      "current": true
+    },
+    {
+      "id": "abbott-2022",
+      "period": "Dec 2022 – Jul 2023",
+      "type": "project",
+      "title": "Abbott ANPD: unit test coverage",
+      "org": "Cognizant · Abbott Life Sciences",
+      "summary": "Took on JUnit coverage across multiple backend Java applications.",
+      "details": [
+        "Worked as the JUnit developer for multiple backend Java applications.",
+        "In a short span, brought more than 6 Java projects to over 80% code coverage, covering all scenarios."
+      ],
+      "tags": ["JUnit", "Mockito", "Java"]
+    },
+    {
+      "id": "capitalone-2023",
+      "period": "Jul 2023 – Feb 2024",
+      "type": "project",
+      "title": "CapitalOne FS Data: vulnerabilities and data management",
+      "org": "Cognizant · CapitalOne",
+      "summary": "Security fixes and cloud usage analysis for an application handling PII data in an AWS data lake.",
+      "details": [
+        "Fixed vulnerabilities across the entire application.",
+        "Analysed AWS resource and storage usage and prepared reports."
+      ],
+      "tags": ["AWS", "Security fixes"]
+    },
+    {
+      "id": "amex-2024",
+      "period": "Feb 2024 – present",
+      "type": "leadership",
+      "title": "AmEx: Synthetic Monitoring and Command Center",
+      "org": "Cognizant · American Express",
+      "summary": "React UI developer on monitoring tools, and lead of a three-developer team for the Synthetic Monitoring (SMA) redesign.",
+      "details": [
+        "Synthetic Monitoring is a React JS micro-module web app to monitor APIs across AmEx projects and teams, with alert notifications and metrics. Command Center is an all-in-one React JS micro-module app for availability and health monitoring, Jira story tracking, leadership report creation, config management and more.",
+        "Worked as React UI developer on both, and developed multiple APIs in the Spring Boot backend.",
+        "Handled the SMA application single-handedly for more than a year: explaining it to other teams, helping teams onboard their APIs, and adding features, fixes and enhancements.",
+        "Created a new React application from scratch to migrate SMA to a new look.",
+        "Led a team of 3 developers through design, analysis and delivery of the new look, within the expected time and without many defects, coordinating with the backend team on new APIs.",
+        "Developed multiple UI components across different UI modules."
+      ],
+      "tags": ["React JS", "Spring Boot", "REST API", "Team lead"],
+      "current": true
+    }
+  ],
+  "skills": [
+    { "group": "Backend", "items": ["Core Java", "Java 8", "Spring Boot", "Spring Batch", "Spring WebFlux", "Spring AOP", "Spring Reactive Programming", "Hibernate", "Microservices", "REST API", "SQL"] },
+    { "group": "Frontend", "items": ["React JS", "JavaScript"] },
+    { "group": "Testing and quality", "items": ["JUnit", "Mockito", "SonarQube"] },
+    { "group": "Mobile", "items": ["Native Android", "Hybrid mobile apps", "Flutter"] },
+    { "group": "Tooling", "items": ["Maven", "Jenkins", "Oracle", "AWS", "Claude", "GitHub Copilot"] }
+  ]
+}

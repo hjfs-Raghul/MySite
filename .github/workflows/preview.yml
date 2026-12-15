@@ -1,0 +1,16 @@
+name: Private draft preview
+# Builds WITH drafts (noindex) and stores it as a downloadable artifact. It is never deployed.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: INCLUDE_DRAFTS=1 node scripts/build.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: preview-with-drafts, path: dist-preview, retention-days: 3 }

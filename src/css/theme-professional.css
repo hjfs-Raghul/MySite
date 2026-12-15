@@ -1,0 +1,7 @@
+/* ===== Theme A: Professional (default) — restraint, whitespace, hairlines ===== */
+[data-theme="professional"] main{animation:proIn .5s ease both}
+[data-theme="professional"] .hero h1{font-weight:500;letter-spacing:-.01em}
+[data-theme="professional"] .section-title{padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+[data-theme="professional"] .prose a,[data-theme="professional"] .case-section a{text-decoration-thickness:1px}
+[data-theme="professional"] .foot-note::before{content:"— "}
+@keyframes proIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

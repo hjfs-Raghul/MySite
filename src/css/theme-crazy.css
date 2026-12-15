@@ -1,0 +1,117 @@
+/* ===== Theme B: Crazy / Experimental — same palette, different structure, type and motion ===== */
+[data-theme="crazy"]{
+  --font-display:"Arial Black","Helvetica Neue",Impact,system-ui,sans-serif;
+  --font-body:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --radius:2px;
+  --line:rgba(51,58,50,.9);
+}
+[data-theme="crazy"] body{font-size:.98rem;background-image:radial-gradient(rgba(102,115,99,.22) 1px,transparent 1.2px);background-size:18px 18px}
+[data-theme="crazy"] h1,[data-theme="crazy"] h2,[data-theme="crazy"] h3{text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+[data-theme="crazy"] h1{font-size:clamp(2.4rem,1rem + 8vw,6.5rem)}
+[data-theme="crazy"] main{overflow-x:clip;animation:crazyIn .7s cubic-bezier(.2,1.5,.35,1) both}
+[data-theme="crazy"] .lede{font-size:1.05rem;border-left:6px solid var(--accent);padding-left:1rem;color:var(--text)}
+[data-theme="crazy"] .eyebrow{background:var(--ink);color:var(--sand);display:inline-block;padding:.15rem .5rem;transform:rotate(-1.5deg)}
+[data-theme="crazy"] .eyebrow a{color:inherit}
+
+/* Header: a vertical rail on wide screens */
+[data-theme="crazy"] .site-header{background:var(--bg);border-bottom:2px solid var(--ink)}
+[data-theme="crazy"] .brand{font-size:1.05rem;text-transform:uppercase;transform:rotate(-2deg)}
+[data-theme="crazy"] .site-nav a{border:2px solid transparent;border-radius:0;text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+[data-theme="crazy"] .site-nav a:hover,[data-theme="crazy"] .site-nav a[aria-current="page"]{background:var(--ink);color:var(--sand);transform:rotate(-2deg)}
+[data-theme="crazy"] .theme-toggle,[data-theme="crazy"] .menu-btn{border:2px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--ink)}
+@media (min-width:1000px){
+  [data-theme="crazy"] body{padding-left:84px}
+  [data-theme="crazy"] .site-header{position:fixed;inset:0 auto 0 0;width:84px;border-bottom:0;border-right:2px solid var(--ink);backdrop-filter:none}
+  [data-theme="crazy"] .site-header .bar{flex-direction:column;justify-content:space-between;align-items:center;height:100%;padding:1rem .5rem;flex-wrap:nowrap}
+  [data-theme="crazy"] .brand{writing-mode:vertical-rl;transform:rotate(180deg);margin:0}
+  [data-theme="crazy"] .brand-rest{display:none}
+  [data-theme="crazy"] .site-nav ul{flex-direction:column;gap:0}
+  [data-theme="crazy"] .site-nav a{writing-mode:vertical-rl;transform:rotate(180deg);padding:.6rem .4rem}
+  [data-theme="crazy"] .theme-toggle{writing-mode:vertical-rl;transform:rotate(180deg);padding:.8rem .35rem}
+}
+
+/* Hero: oversized, overlapping, off-axis */
+[data-theme="crazy"] .hero{align-items:start}
+[data-theme="crazy"] .hero-portrait img{border-radius:0;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--accent);transform:rotate(-4deg);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+[data-theme="crazy"] .hero-portrait img:hover{transform:rotate(3deg) scale(1.04)}
+@media (min-width:760px){
+  [data-theme="crazy"] .hero{grid-template-columns:1fr 1.4fr}
+  [data-theme="crazy"] .hero-copy{margin-left:-3rem;position:relative;z-index:1}
+}
+[data-theme="crazy"] .h1-line:nth-child(2){margin-left:clamp(.5rem,4vw,3rem);-webkit-text-stroke:2px var(--ink);color:transparent;transition:color .3s}
+[data-theme="crazy"] .h1-line:hover{animation:wobble .6s ease}
+[data-theme="crazy"] .h1-line:nth-child(2):hover{color:var(--accent)}
+[data-theme="crazy"] .tagline{font-family:var(--font-body);font-style:normal;background:var(--accent);color:#fff;display:inline-block;padding:.3rem .7rem;transform:rotate(1deg)}
+
+/* Tiles, cards: hard shadows and a stagger */
+[data-theme="crazy"] .section-grid{counter-reset:t}
+[data-theme="crazy"] .section-tile,[data-theme="crazy"] .card,[data-theme="crazy"] .ms,[data-theme="crazy"] .lab-item,[data-theme="crazy"] .res-item,[data-theme="crazy"] .snippet,[data-theme="crazy"] .gh-repos li{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--surface)}
+[data-theme="crazy"] .section-grid li:nth-child(odd) .section-tile{transform:rotate(-1.2deg)}
+[data-theme="crazy"] .section-grid li:nth-child(even) .section-tile{transform:rotate(1deg) translateY(14px)}
+[data-theme="crazy"] .section-tile:hover{transform:rotate(0) scale(1.03);background:var(--bg-alt)}
+[data-theme="crazy"] .card-grid>.card:nth-child(3n+1){transform:rotate(-.8deg)}
+[data-theme="crazy"] .card-grid>.card:nth-child(3n+2){transform:rotate(.6deg) translateY(10px)}
+[data-theme="crazy"] .card:hover{transform:rotate(0) translate(-3px,-3px);box-shadow:10px 10px 0 var(--accent)}
+[data-theme="crazy"] .card-media img{filter:grayscale(.6) contrast(1.05);transition:filter .3s}
+[data-theme="crazy"] .card:hover .card-media img{filter:none}
+[data-theme="crazy"] .tags li{border:2px solid var(--ink);border-radius:0;background:transparent}
+[data-theme="crazy"] .btn{border-radius:0;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--accent);text-transform:uppercase}
+[data-theme="crazy"] .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--accent)}
+[data-theme="crazy"] .chip{border:2px solid var(--ink);border-radius:0}
+[data-theme="crazy"] .chip.is-on{transform:rotate(-2deg)}
+[data-theme="crazy"] .meta-chips li{border:2px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--ink)}
+
+/* Section headings get running numbers */
+[data-theme="crazy"] main{counter-reset:sec}
+[data-theme="crazy"] .section-title{counter-increment:sec;position:relative;padding-left:0;margin-top:1.5rem}
+[data-theme="crazy"] .section-title::before{content:"#" counter(sec,decimal-leading-zero);display:block;font:600 .75rem var(--font-body);color:var(--accent);letter-spacing:.1em;margin-bottom:.3rem}
+
+/* Writing: flip the columns, slant the lead story */
+@media (min-width:900px){
+  [data-theme="crazy"] .writing-layout{grid-template-columns:1fr 1.6fr}
+  [data-theme="crazy"] .feed-col{order:-1}
+}
+[data-theme="crazy"] .lead-story h2{transform:rotate(-1.5deg);transform-origin:left}
+[data-theme="crazy"] .lead-story img{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--accent)}
+[data-theme="crazy"] .feed-item{border-top:2px dashed var(--ink)}
+[data-theme="crazy"] .feed-item:hover{transform:translateX(8px);transition:transform .2s}
+[data-theme="crazy"] .idea{border-top:2px solid var(--ink)}
+[data-theme="crazy"] .idea:nth-child(even){margin-left:clamp(0rem,8vw,5rem);transform:rotate(.4deg)}
+[data-theme="crazy"] .prose{font-size:1rem}
+
+/* Portfolio road: scrappier, zig-zag details */
+[data-theme="crazy"] .road-edge{display:none}
+[data-theme="crazy"] .road-bed{stroke-width:20;stroke-linecap:butt}
+[data-theme="crazy"] .road-line{stroke:var(--accent);stroke-width:3}
+[data-theme="crazy"] .sign{transform-box:fill-box;transform-origin:center;transform:rotate(-6deg)}
+@media (min-width:860px){
+  [data-theme="crazy"] .ms-item:nth-child(even) .ms{margin-left:clamp(1rem,7vw,5rem);transform:rotate(.6deg)}
+  [data-theme="crazy"] .ms-item:nth-child(odd) .ms{transform:rotate(-.5deg)}
+}
+[data-theme="crazy"] .ms.is-active{box-shadow:10px 10px 0 var(--accent)}
+[data-theme="crazy"] .ms h2{font-size:var(--step-1)}
+
+/* Footer */
+[data-theme="crazy"] .site-footer{background:var(--ink);color:var(--sand);border-top:0}
+[data-theme="crazy"] .site-footer .foot-line{color:var(--pale)}
+[data-theme="crazy"] .site-footer a:hover{color:#fff;background:var(--accent)}
+[data-theme="crazy"] .foot-crazy{display:inline}
+[data-theme="crazy"] .foot-note::before{content:"~ "}
+[data-theme="crazy"] pre.code{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--accent)}
+
+/* 404 */
+[data-theme="crazy"] .nf-art{transform:rotate(-3deg)}
+[data-theme="crazy"] .nf-dev{animation-duration:2.4s}
+[data-theme="crazy"] .nf-copy h1{transform:rotate(-1deg)}
+
+/* Theme switch flourish (added briefly by JS) */
+html.theme-switching body{animation:flip .6s cubic-bezier(.3,1.4,.4,1)}
+@keyframes crazyIn{from{opacity:0;transform:translateX(-30px) rotate(-1.2deg)}to{opacity:1;transform:none}}
+@keyframes wobble{25%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}75%{transform:rotate(-2deg)}}
+@keyframes flip{0%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(90deg);opacity:.2}100%{transform:perspective(900px) rotateY(0)}}
+
+/* Rotated elements can poke a few px past the viewport; clip rather than scroll sideways */
+html[data-theme="crazy"]{overflow-x:clip}
+@media (min-width:1000px){
+  [data-theme="crazy"] .theme-toggle{font-size:.68rem;padding:.6rem .3rem;max-height:9rem;white-space:nowrap;overflow:hidden}
+}
