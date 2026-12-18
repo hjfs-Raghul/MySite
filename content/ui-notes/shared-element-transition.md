@@ -1,12 +1,13 @@
 ---
 title: Card that grows into its detail page
-summary: The hero animation on the project pages: click "View info" and the card picture does not vanish, it travels and grows into the big picture on the detail view. Built with the View Transitions API.
+summary: A card that grows into its detail page instead of reloading.
 tags:
   - css
   - javascript
   - animation
   - view-transitions
-order: 2
+order: 12
+level: Advanced
 height: 470
 usedOn: Project cards morphing into project pages (Projects and Home)
 published: true

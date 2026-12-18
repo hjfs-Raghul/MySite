@@ -1,12 +1,13 @@
 ---
 title: Scroll reveal without scroll events
-summary: Cards fade and slide in as they enter the screen, using IntersectionObserver instead of a scroll listener, and only for cards that start below the fold.
+summary: Fade cards in as they enter the screen, without scroll events.
 tags:
   - javascript
   - css
   - performance
   - animation
-order: 4
+order: 9
+level: Intermediate
 height: 340
 usedOn: Section titles and cards across the site
 published: true

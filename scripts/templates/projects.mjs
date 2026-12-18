@@ -19,10 +19,9 @@ export function projectsIndex(ctx) {
       : '';
 
   const main = html`
-  ${pageHead({ eyebrow: 'Projects', title: 'Things I have built', lede: 'Real implementation work only. Ideas and concepts live in the Idea Vault until they become something.' })}
+  ${pageHead({ eyebrow: 'Projects', title: 'Things I have built', lede: 'Real implementation work only. Ideas and concepts live in Writing until they become something.' })}
   <section class="wrap" aria-label="Project list">
     <div class="filters" data-needs-js hidden data-filters>
-      ${filterGroup('category', 'Categories', cats)}
       ${filterGroup('status', 'Statuses', statuses)}
     </div>
     <p class="empty" data-empty hidden>No projects match these filters.</p>

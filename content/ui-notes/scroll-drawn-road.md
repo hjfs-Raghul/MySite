@@ -1,12 +1,13 @@
 ---
 title: A road that draws as you scroll
-summary: An SVG path is revealed in step with scrolling by animating stroke-dashoffset, and each junction lights up when the road reaches it.
+summary: An SVG path that draws itself as you scroll.
 tags:
   - svg
   - javascript
   - scroll
   - animation
-order: 3
+order: 13
+level: Advanced
 height: 360
 usedOn: The career road on the Portfolio page
 published: true

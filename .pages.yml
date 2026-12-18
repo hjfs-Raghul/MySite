@@ -112,18 +112,19 @@ content:
     view: { fields: [title, type, date, published], primary: title, sort: [date], default: { sort: date, order: desc } }
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: type, label: Type, type: select, options: { values: [article, note, thought] }, required: true }
+      - { name: type, label: Type, type: select, options: { values: [article, note, thought, quote] }, required: true }
       - { name: category, label: Category, type: string }
       - { name: tags, label: Tags, type: string, list: true }
       - { name: date, label: Publication date, type: date, required: true }
       - { name: summary, label: Summary, type: text, required: true }
+      - { name: author, label: Quote author (for quotes only), type: string }
       - { name: cover, label: Cover image, type: image }
       - { name: coverAlt, label: Cover alt text, type: string }
       - { name: featured, label: Featured, type: boolean }
       - { name: body, label: Body, type: rich-text }
       - { name: published, label: Published (off = draft), type: boolean, default: false }
   - name: ideas
-    label: Idea Vault
+    label: Writing - Ideas
     type: collection
     path: content/ideas
     format: yaml-frontmatter
@@ -138,7 +139,7 @@ content:
       - { name: body, label: Notes, type: rich-text }
       - { name: published, label: Published (off = draft), type: boolean, default: false }
   - name: ui-notes
-    label: Explore - UI code notes
+    label: Explore - UI lessons
     type: collection
     path: content/ui-notes
     format: yaml-frontmatter
@@ -147,8 +148,9 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: summary, label: Summary, type: text, required: true }
       - { name: tags, label: Tags, type: string, list: true }
-      - { name: usedOn, label: Where it is used (optional), type: string }
-      - { name: order, label: Display order (lower first), type: number }
+      - { name: level, label: Level, type: select, options: { values: [Beginner, Intermediate, Advanced] } }
+      - { name: usedOn, label: Where it is used (optional, not shown), type: string }
+      - { name: order, label: Lesson number (lower first), type: number }
       - { name: height, label: Demo height in px (200-520), type: number, default: 320 }
       - { name: html, label: HTML, type: code, options: { language: html } }
       - { name: css, label: CSS, type: code, options: { language: css } }

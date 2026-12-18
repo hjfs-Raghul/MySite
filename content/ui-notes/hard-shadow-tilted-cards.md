@@ -1,11 +1,12 @@
 ---
 title: Tilted cards with hard shadows
-summary: The look of the experimental theme: offset solid shadows, alternating tilt, and a hover that straightens a card and presses it down.
+summary: Solid offset shadows and a tilt that straightens on hover.
 tags:
   - css
   - design
   - hover
-order: 5
+order: 2
+level: Beginner
 height: 320
 usedOn: The Crazy theme cards
 published: true

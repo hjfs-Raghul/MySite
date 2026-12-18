@@ -11,3 +11,15 @@ Global search, command palette, notifications, analytics, visitor accounts, view
 ## Known limits
 - The GitHub block lists only the four project repositories (matched by the keywords in `githubRepoMatch` in `content/site.json`) and a last-30-days heatmap from a community API (github-contributions-api.jogruber.de). If either fails the block shows a link instead. No data is invented.
 - Syntax highlighting is a small build-time highlighter, approximate for edge cases.
+
+## Writing board, quotes and ideas
+
+The Writing page is a board of coloured sticky notes. The colour is the category: article (yellow), note (blue), quick thought (pink), quote (green) and idea (lavender).
+
+- Articles, notes, quick thoughts and quotes live in `content/writing/` (set `type`). For a quote, put the quote itself in `title`, the person in `author`, and leave `summary` empty.
+- Ideas (the former Idea Vault) live in `content/ideas/` and appear on the same board. Their pages are at `/writing/ideas/<slug>/`. Old `/idea-vault/...` links redirect automatically.
+- Clicking a note opens it in a dialog; "Open full page" goes to its own URL.
+
+## Explore lessons
+
+Each file in `content/ui-notes/` is one lesson. `order` sets the lesson number and `level` (Beginner, Intermediate, Advanced) groups it in the sidebar.

@@ -1,119 +1,79 @@
-// Career road: an SVG path is drawn down the left side, with a junction + signboard per milestone.
-// Progressive enhancement: without JS (or on failure) the page falls back to a simple timeline.
-const NS = 'http://www.w3.org/2000/svg';
-const el = (name, attrs = {}) => {
-  const n = document.createElementNS(NS, name);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  return n;
-};
+// Career railway: a small train rides the track and pauses at the station (milestone) that is on screen.
+// Progressive enhancement: without JS the track, platforms and name boards still show.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const TRAIN = `<svg viewBox="0 0 20 64" aria-hidden="true" focusable="false">
+  <rect x="2" y="1" width="16" height="26" rx="3" fill="#667363"/><rect x="5" y="4" width="10" height="7" rx="1.5" fill="#E9F0E5"/><rect x="5" y="14" width="10" height="7" rx="1.5" fill="#E9F0E5"/>
+  <rect x="8" y="27" width="4" height="5" fill="#333A32"/>
+  <rect x="2" y="32" width="16" height="30" rx="5" fill="#333A32"/><circle cx="10" cy="42" r="4" fill="#B3392F"/><rect x="5" y="50" width="10" height="7" rx="1.5" fill="#E9F0E5"/>
+  <circle class="lamp" cx="10" cy="62" r="3" fill="#FFE9A8"/>
+</svg>`;
 
 export function initRoad() {
   const road = document.querySelector('[data-road]');
-  const svg = road?.querySelector('.road-svg');
-  const items = [...(road?.querySelectorAll('.ms') ?? [])];
-  if (!road || !svg || !items.length) return;
+  const list = road?.querySelector('.milestones');
+  const items = [...(list?.querySelectorAll('.ms-item') ?? [])];
+  if (!road || !list || !items.length) return;
 
-  let junctions = [];
-  let bed, edge, line, total = 0;
+  const train = document.createElement('div');
+  train.className = 'train';
+  train.setAttribute('aria-hidden', 'true');
+  train.innerHTML = TRAIN;
+  list.appendChild(train);
 
-  function build() {
-    svg.replaceChildren();
-    const w = svg.clientWidth || 72;
-    const h = road.clientHeight;
-    const rbox = road.getBoundingClientRect();
-    const amp = Math.max(8, w * 0.28);
-    const mid = w / 2;
-    const ys = items.map((m) => m.getBoundingClientRect().top - rbox.top + 24);
+  const stopY = (item) => {
+    const b = item.querySelector('.board').getBoundingClientRect();
+    return b.top + b.height / 2 - list.getBoundingClientRect().top;
+  };
 
-    // Smooth S-curve through each junction (alternating left/right of centre).
-    let d = `M ${mid} 0`;
-    let prev = { x: mid, y: 0 };
-    const pts = ys.map((y, i) => ({ x: mid + (i % 2 ? amp : -amp), y }));
-    pts.forEach((p) => {
-      const cy = (prev.y + p.y) / 2;
-      d += ` C ${prev.x} ${cy}, ${p.x} ${cy}, ${p.x} ${p.y}`;
-      prev = p;
+  let active = -1;
+  function go(i, instant) {
+    active = i;
+    items.forEach((it, k) => {
+      it.classList.toggle('is-active', k === i);
+      it.querySelector('.ms')?.classList.toggle('is-active', k === i);
     });
-    d += ` C ${prev.x} ${prev.y + 60}, ${mid} ${prev.y + 40}, ${mid} ${Math.max(h, prev.y + 120)}`;
+    const y = stopY(items[i]);
+    if (instant || reduced) {
+      train.style.transition = 'none';
+      train.style.top = `${y}px`;
+      void train.offsetWidth;
+      train.style.transition = '';
+      return;
+    }
+    if (parseFloat(train.style.top) !== y) train.classList.add('moving');
+    train.style.top = `${y}px`;
+  }
+  train.addEventListener('transitionend', (e) => {
+    if (e.propertyName === 'top') train.classList.remove('moving');
+  });
 
-    svg.setAttribute('viewBox', `0 0 ${w} ${Math.max(h, prev.y + 120)}`);
-    svg.appendChild(el('path', { d, class: 'road-ghost' }));
-    edge = el('path', { d, class: 'road-edge' });
-    bed = el('path', { d, class: 'road-bed' });
-    line = el('path', { d, class: 'road-line' });
-    [edge, bed, line].forEach((p) => svg.appendChild(p));
-    total = bed.getTotalLength();
-    [edge, bed].forEach((p) => {
-      p.style.strokeDasharray = total;
-      p.style.strokeDashoffset = reduced ? 0 : total;
+  function pick() {
+    const focus = innerHeight * 0.55;
+    let k = 0;
+    items.forEach((it, i) => {
+      if (it.getBoundingClientRect().top < focus) k = i;
     });
-
-    junctions = pts.map((p, i) => {
-      const g = el('g', { class: 'junction', transform: `translate(${p.x} ${p.y})` });
-      const side = i % 2 ? -1 : 1; // signboard on the open side
-      const sign = el('g', { class: 'sign' });
-      const label = (items[i].dataset.period || '').replace(/ – .*$/, '').slice(0, 12);
-      const bw = Math.min(70, Math.max(34, label.length * 6.4 + 12));
-      const bx = side * (18 + bw / 2);
-      sign.appendChild(el('line', { x1: side * 13, y1: 0, x2: side * 18, y2: 0 }));
-      sign.appendChild(el('rect', { x: bx - bw / 2, y: -10, width: bw, height: 20, rx: 3 }));
-      const t = el('text', { x: bx, y: 4 });
-      t.textContent = label;
-      sign.appendChild(t);
-      g.appendChild(sign);
-      g.appendChild(el('circle', { class: 'ring', r: 10 }));
-      g.appendChild(el('circle', { class: 'core', r: 4 }));
-      g.style.opacity = reduced ? 1 : 0;
-      svg.appendChild(g);
-      return { g, y: p.y };
-    });
-    road.setAttribute('data-road-ready', '');
-    update();
+    return k;
   }
 
-  function update() {
-    const rbox = road.getBoundingClientRect();
-    const vh = innerHeight;
-    const focus = vh * 0.55; // the "headlight" line
-    const drawnTo = Math.min(road.clientHeight, Math.max(0, focus - rbox.top) + 60);
-    const frac = Math.min(1, drawnTo / Math.max(1, road.clientHeight));
-    if (!reduced) [edge, bed].forEach((p) => (p.style.strokeDashoffset = total * (1 - frac)));
-
-    let active = -1;
-    items.forEach((m, i) => {
-      const r = m.getBoundingClientRect();
-      const reached = r.top < focus + 40;
-      if (reached) m.classList.remove('pre');
-      if (!reduced) junctions[i].g.style.opacity = reached ? 1 : 0.0;
-      if (r.top < focus && r.bottom > focus * 0.7) active = i;
-    });
-    if (active === -1) active = items.reduce((acc, m, i) => (m.getBoundingClientRect().top < focus ? i : acc), 0);
-    items.forEach((m, i) => m.classList.toggle('is-active', i === active));
-    junctions.forEach((j, i) => j.g.classList.toggle('is-active', i === active));
-  }
-
-  if (!reduced) items.forEach((m) => m.classList.add('pre'));
-
+  go(0, true);
   let ticking = false;
-  const onScroll = () => {
+  addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      update();
       ticking = false;
+      const k = pick();
+      if (k !== active) go(k, false);
     });
-  };
-  addEventListener('scroll', onScroll, { passive: true });
+  }, { passive: true });
 
   let rt;
-  const rebuild = () => {
+  addEventListener('resize', () => {
     clearTimeout(rt);
-    rt = setTimeout(build, 150);
-  };
-  addEventListener('resize', rebuild);
-  // Expanding a milestone changes layout height, so redraw the road to follow it.
-  road.addEventListener('toggle', rebuild, true);
-  document.fonts?.ready.then(build);
-  build();
+    rt = setTimeout(() => go(pick(), true), 150);
+  });
+  document.fonts?.ready.then(() => go(active, true));
+  road.setAttribute('data-road-ready', '');
 }

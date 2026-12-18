@@ -1,0 +1,46 @@
+/* ===== Writing: the sticky note board ===== */
+.sticky-board{--cork:#cdb48a;list-style:none;margin:1rem 0 3rem;padding:clamp(1.2rem,3vw,2.4rem);border-radius:14px;border:10px solid #8a6f4d;
+  background:radial-gradient(rgba(90,66,30,.22) 1px,transparent 1.5px) 0 0/14px 14px,var(--cork);
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5);
+  display:grid;gap:clamp(1.6rem,3vw,2.4rem) clamp(1.2rem,2.5vw,2rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));align-items:start}
+.sticky[hidden]{display:none}
+.cat-article{--paper:#FFE27A;--pin:#C2412D}
+.cat-note{--paper:#BFE0F5;--pin:#2D6AC2}
+.cat-thought{--paper:#FFC4D6;--pin:#7B3FC2}
+.cat-quote{--paper:#C9EBB5;--pin:#C2412D}
+.cat-idea{--paper:#E3D0FF;--pin:#E08A1E}
+.sticky{position:relative;transform:rotate(var(--tilt,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.sticky:hover,.sticky:focus-within{transform:rotate(0) translateY(-6px) scale(1.03);z-index:2}
+.sticky-link{display:flex;flex-direction:column;gap:.5rem;min-height:11rem;padding:1.7rem 1.1rem 1.1rem;color:#2b2b24;text-decoration:none;
+  background:linear-gradient(165deg,rgba(255,255,255,.35),transparent 45%),var(--paper);
+  box-shadow:0 1px 1px rgba(0,0,0,.12),0 12px 16px -10px rgba(0,0,0,.45);
+  border-radius:3px 3px 3px 22px/3px 3px 3px 10px}
+.sticky:hover .sticky-link{box-shadow:0 1px 1px rgba(0,0,0,.12),0 22px 26px -12px rgba(0,0,0,.5)}
+.sticky-link:focus-visible{outline:3px solid #333A32;outline-offset:4px}
+.pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 40%),var(--pin);box-shadow:0 4px 5px rgba(0,0,0,.4)}
+.s-cat{font:700 .7rem var(--font-body);text-transform:uppercase;letter-spacing:.1em;opacity:.75}
+.s-title{font:700 1.2rem/1.25 var(--font-display)}
+.s-sum{font-size:.92rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.s-date{margin-top:auto;font-size:.78rem;opacity:.7}
+.s-quote{font:italic 600 1.3rem/1.35 var(--font-display)}
+.s-by{margin-top:auto;font-size:.85rem;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .5rem}
+.legend-static{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:0 0 .5rem;font-size:var(--step--1)}
+.legend-static li,.legend .chip{display:inline-flex;align-items:center;gap:.4rem}
+.swatch{width:.9rem;height:.9rem;border-radius:3px;background:var(--paper,#ddd);border:1px solid rgba(0,0,0,.25)}
+.legend .chip.is-on{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+
+.note-dialog{width:min(40rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:1.4rem 1.6rem 1.6rem;border:0;border-radius:4px 4px 4px 26px/4px 4px 4px 12px;color:#2b2b24;
+  background:linear-gradient(165deg,rgba(255,255,255,.35),transparent 40%),var(--paper,#FFE27A);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:auto}
+.note-dialog::backdrop{background:rgba(30,26,18,.55);backdrop-filter:blur(2px)}
+.note-dialog[open]{animation:noteIn .35s cubic-bezier(.2,1.2,.3,1)}
+@keyframes noteIn{from{opacity:0;transform:translateY(24px) rotate(-3deg) scale(.96)}}
+.nd-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.nd-meta{margin:0;font:700 .72rem var(--font-body);text-transform:uppercase;letter-spacing:.1em;opacity:.75}
+.nd-close{width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.1);color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+.nd-close:hover{background:rgba(0,0,0,.2)}
+.note-dialog h2{font-size:var(--step-2);margin:.3rem 0 .8rem}
+.nd-body .prose{font-size:1rem}.nd-body .lede{font-size:1.05rem;color:inherit;border:0;padding:0}
+.q-by{font-weight:700}
+.nd-foot{margin:1.2rem 0 0}
+@media (prefers-reduced-motion:reduce){.sticky,.note-dialog[open]{transition:none;animation:none}.sticky:hover,.sticky:focus-within{transform:rotate(var(--tilt,0deg))}}

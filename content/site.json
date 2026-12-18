@@ -49,22 +49,17 @@
     {
       "label": "Explore",
       "href": "/explore/",
-      "text": "UI code notes with live demos beside the code."
+      "text": "Short UI code lessons with live demos."
     },
     {
       "label": "Writing",
       "href": "/writing/",
-      "text": "Articles, short notes and quick thoughts."
+      "text": "Articles, notes, quick thoughts, quotes and unfinished ideas, pinned up like sticky notes."
     },
     {
       "label": "About",
       "href": "/about/",
       "text": "The person behind the code."
-    },
-    {
-      "label": "Idea Vault",
-      "href": "/idea-vault/",
-      "text": "Unfinished ideas, kept raw on purpose."
     }
   ],
   "githubRepoMatch": [

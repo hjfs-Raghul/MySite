@@ -1,6 +1,8 @@
 import { html } from '../lib/util.mjs';
 import { layout, visibleSocials } from './layout.mjs';
 import { projectCard, writingRow } from './components.mjs';
+import { socialIcon, hasIcon } from './icons.mjs';
+import { raw } from '../lib/util.mjs';
 import { byDateDesc } from '../lib/content.mjs';
 
 export function homePage(ctx) {
@@ -20,7 +22,7 @@ export function homePage(ctx) {
       <p class="tagline">${site.tagline}</p>
       <p class="lede">${site.intro}</p>
       <ul class="hero-links" aria-label="Social profiles">
-        ${socials.map((s) => html`<li><a href="${s.url}" rel="me noopener noreferrer" target="_blank">${s.label}</a></li>`)}
+        ${socials.map((s) => html`<li><a${hasIcon(s.id) ? raw(' class="icon-link"') : ''} href="${s.url}" rel="me noopener noreferrer" target="_blank">${socialIcon(s)}</a></li>`)}
       </ul>
     </div>
   </section>

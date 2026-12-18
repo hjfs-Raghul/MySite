@@ -18,7 +18,7 @@ const exists = (out, urlPath) => {
   return fs.existsSync(path.join(target, 'index.html'));
 };
 
-const ROUTE_OF = { projects: 'projects', writing: 'writing', ideas: 'idea-vault' };
+const ROUTE_OF = { projects: 'projects', writing: 'writing', ideas: 'writing/ideas' };
 
 export function validateOutput({ out, hiddenDrafts, includeDrafts }) {
   const problems = [];

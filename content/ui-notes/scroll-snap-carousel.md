@@ -1,12 +1,13 @@
 ---
 title: Scroll-snap carousel
-summary: A carousel with no library: CSS scroll-snap does the sliding, and a few lines of JavaScript add buttons, dots and a gentle autoplay.
+summary: A carousel with no library: CSS scroll-snap plus a little JavaScript.
 tags:
   - css
   - javascript
   - carousel
   - accessibility
-order: 1
+order: 8
+level: Intermediate
 height: 340
 usedOn: A reusable pattern for card rows
 published: true

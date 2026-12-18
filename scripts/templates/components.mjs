@@ -21,7 +21,7 @@ export const projectCard = (p, ctx) => html`<article class="card project-card" d
     <img src="${p.cover || '/assets/images/cover-placeholder.png'}" alt="" width="1280" height="800" loading="lazy" decoding="async" style="view-transition-name:cover-${p.slug}">
   </a>
   <div class="card-body">
-    <p class="eyebrow">${p.category} · ${p.status} ${draftBadge(p, ctx)}</p>
+    <p class="eyebrow">${p.status} ${draftBadge(p, ctx)}</p>
     <h3><a href="/projects/${p.slug}/">${p.title}</a></h3>
     <p>${p.summary}</p>
     ${tagList(asArray(p.tech).slice(0, 4))}
@@ -29,13 +29,13 @@ export const projectCard = (p, ctx) => html`<article class="card project-card" d
   </div>
 </article>`;
 
-const TYPE_LABEL = { article: 'Article', note: 'Note', thought: 'Quick thought' };
+const TYPE_LABEL = { article: 'Article', note: 'Note', thought: 'Quick thought', quote: 'Quote', idea: 'Idea' };
 export const typeLabel = (t) => TYPE_LABEL[t] || t;
 
 export const writingRow = (w, ctx) => html`<li class="feed-item" data-type="${w.type}">
   <p class="eyebrow"><span class="type-badge">${typeLabel(w.type)}</span> <time datetime="${isoDate(w.date)}">${formatDate(w.date)}</time> ${draftBadge(w, ctx)}</p>
   <h3><a href="/writing/${w.slug}/">${w.title}</a></h3>
-  <p>${w.summary}</p>
+  ${w.summary ? html`<p>${w.summary}</p>` : (w.author ? html`<p>— ${w.author}</p>` : '')}
 </li>`;
 
 export const breadcrumbLd = (ctx, trail) => ({

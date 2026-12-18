@@ -1,17 +1,20 @@
-import { html } from '../lib/util.mjs';
+import { html, raw } from '../lib/util.mjs';
 import { layout, visibleSocials } from './layout.mjs';
 import { tagList, pageHead, placeholder, breadcrumbLd } from './components.mjs';
 import { asArray } from '../lib/util.mjs';
 
 const TYPE_LABEL = { education: 'Education', work: 'Role', project: 'Project', leadership: 'Leadership', training: 'Training', future: 'Next' };
 
+// A tiny person who walks (legs and arms swing) when the station is active.
+const WALKER = raw('<svg class="walker" viewBox="0 0 16 24" aria-hidden="true" focusable="false"><circle class="head" cx="8" cy="4" r="3"/><path d="M8 8v7"/><path class="arm a" d="M8 9l-4 5"/><path class="arm b" d="M8 9l4 5"/><path class="leg a" d="M8 15l-4 8"/><path class="leg b" d="M8 15l4 8"/></svg>');
+
 function milestone(m) {
   const details = asArray(m.details);
   return html`<li class="ms-item">
     <article class="ms" id="${m.id}" data-type="${m.type}" data-period="${m.period}"${m.current ? ' data-current="true"' : ''}>
+      <p class="board">${WALKER}<span class="board-name">${m.org || TYPE_LABEL[m.type] || m.title}</span></p>
       <p class="ms-meta"><span class="ms-type">${TYPE_LABEL[m.type] || m.type}</span> <span class="ms-period">${m.period}</span>${m.current ? html` <span class="ms-now">Now</span>` : ''}</p>
       <h2>${m.title}</h2>
-      ${m.org ? html`<p class="ms-org">${m.org}</p>` : ''}
       <p class="ms-summary">${m.summary}</p>
       ${details.length || asArray(m.tags).length
         ? html`<details${m.open ? ' open' : ''}>
@@ -39,7 +42,6 @@ export function portfolioPage(ctx) {
   </div>
 
   <section class="wrap road" data-road aria-label="Career roadmap">
-    <svg class="road-svg" aria-hidden="true" focusable="false"></svg>
     <ol class="milestones">
       ${ms.map(milestone)}
     </ol>

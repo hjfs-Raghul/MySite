@@ -21,9 +21,9 @@ if (page === 'projects') {
   load('./filters.js', 'initProjectFilters');
   load('./github.js', 'initGithub');
 }
-if (page === 'writing') load('./filters.js', 'initFeedFilter');
+if (page === 'writing') load('./board.js', 'initBoard');
 if (page === 'explore') {
-  load('./filters.js', 'initTagFilter');
   load('./uinotes.js', 'initUiNotes');
+  load('./uinotes.js', 'initLessonNav');
 }
 if (page === 'article') load('./share.js', 'initShare');

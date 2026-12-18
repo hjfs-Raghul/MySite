@@ -1,11 +1,12 @@
 ---
 title: A grid that fits any width, no media queries
-summary: One line of CSS, repeat(auto-fill, minmax(min(100%, 9rem), 1fr)), makes a card grid that picks its own number of columns. Drag the corner to resize.
+summary: A card grid that picks its own column count, no media queries.
 tags:
   - css
   - grid
   - responsive
-order: 6
+order: 1
+level: Beginner
 height: 360
 usedOn: Project cards, section tiles and skill groups
 published: true

@@ -1,12 +1,13 @@
 ---
 title: A walking character with pure CSS
-summary: The animated developer on the 404 page: an SVG figure whose legs swing and whose question mark bobs, all driven by CSS keyframes and transform-box.
+summary: An SVG character animated with pure CSS keyframes.
 tags:
   - svg
   - css
   - animation
   - 404
-order: 7
+order: 11
+level: Intermediate
 height: 260
 usedOn: The custom 404 page
 published: true

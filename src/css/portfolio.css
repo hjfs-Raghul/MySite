@@ -1,34 +1,39 @@
-/* ===== Career road ===== */
-.portfolio-actions{display:flex;gap:.7rem;flex-wrap:wrap;padding-bottom:1rem}
-.road{position:relative;padding-block:2rem 3rem;--road-w:72px}
-.road-svg{position:absolute;left:var(--gutter);top:0;width:var(--road-w);height:100%;pointer-events:none;overflow:visible}
-.milestones{list-style:none;position:relative;margin-left:calc(var(--road-w) + 1rem)}
-.road:not([data-road-ready]) .milestones{border-left:2px solid var(--line);margin-left:.5rem;padding-left:1.2rem}
-.ms-item{padding-bottom:clamp(2rem,6vw,4rem)}
-.ms{padding:1.2rem 1.3rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .3s,box-shadow .3s,opacity .5s,transform .5s}
+/* Career railway: a track on the left, a platform + name board for each milestone, and a train that stops at the active one. */
+.road{position:relative;padding-block:2rem 3rem;--road-w:64px;--track-x:calc(-1 * (var(--road-w) / 2 + .6rem));--rail:#333A32;--sleeper:#b7a98a}
+.milestones{list-style:none;position:relative;margin-left:calc(var(--road-w) + .6rem)}
+.milestones::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--track-x) - 12px);width:24px;
+  background:linear-gradient(var(--rail),var(--rail)) 4px 0/3px 100% no-repeat,linear-gradient(var(--rail),var(--rail)) 17px 0/3px 100% no-repeat,repeating-linear-gradient(to bottom,var(--sleeper) 0 4px,transparent 4px 13px)}
+.ms-item{position:relative;padding-bottom:clamp(2rem,6vw,4rem)}
+.ms-item::before{content:"";position:absolute;left:calc(var(--track-x) - 23px);top:calc(1.2rem + 6px);width:46px;height:18px;border-radius:4px;background:var(--sand);border:3px solid var(--accent);transition:background .3s,border-color .3s}
+.ms-item::after{content:"";position:absolute;left:calc(var(--track-x) + 23px);top:calc(1.2rem + 13.5px);width:calc(-1 * var(--track-x) - 23px);height:3px;background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 9px)}
+.ms-item.is-active::before{background:var(--accent);border-color:var(--ink)}
+.ms{padding:1.2rem 1.3rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .3s,box-shadow .3s,transform .3s}
 .ms.is-active{border-color:var(--accent);box-shadow:0 10px 30px -18px rgba(51,58,50,.5)}
-.js .ms.pre{opacity:1}
+.board{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;margin:0 0 .75rem;padding:.45rem .85rem .45rem .6rem;background:var(--ink);color:#fff;border-radius:4px;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px rgba(255,255,255,.85);font:700 var(--step-0)/1.2 var(--font-body);letter-spacing:.02em;transition:background .3s}
+.ms.is-active .board{background:var(--accent)}
+.walker{flex:none;width:14px;height:24px;display:block}
+.walker *{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.walker .head{fill:#fff;stroke:none}
+.walker .leg,.walker .arm{transform-box:view-box}
+.walker .leg{transform-origin:8px 14px}.walker .arm{transform-origin:8px 8px}
+.walker .leg.b,.walker .arm.a{animation-delay:-.45s}
+.ms.is-active .walker .leg,.ms.is-active .walker .arm{animation:stride .9s ease-in-out infinite alternate}
+@keyframes stride{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.train{position:absolute;left:var(--track-x);top:0;width:20px;height:64px;transform:translate(-50%,-50%);z-index:3;pointer-events:none;transition:top 1.3s cubic-bezier(.65,0,.35,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.train svg{display:block;width:100%;height:100%}
+.train.moving svg{animation:rumble .16s linear infinite}
+@keyframes rumble{0%,100%{transform:translateX(-.6px)}50%{transform:translateX(.6px)}}
+.train .lamp{opacity:0;transition:opacity .3s}.train.moving .lamp{opacity:1}
+@media (prefers-reduced-motion:reduce){.train{transition:none}.train.moving svg,.ms.is-active .walker .leg,.ms.is-active .walker .arm{animation:none}}
 .ms-meta{display:flex;flex-wrap:wrap;gap:.3rem .7rem;font:600 var(--step--1) var(--font-body);color:var(--muted);margin-bottom:.4rem}
 .ms-type{text-transform:uppercase;letter-spacing:.08em}
 .ms-now{background:var(--accent);color:#fff;border-radius:999px;padding:0 .6rem}
 .ms h2{font-size:var(--step-1);margin-bottom:.2rem}
-.ms-org{color:var(--accent);font-weight:600;margin-bottom:.5rem}
 .ms details{margin-top:.6rem}
 .ms summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:var(--step--1);color:var(--accent)}
 .ms-details{padding-left:1.1rem;margin:.4rem 0}.ms-details li{margin:.45rem 0;font-size:var(--step--1);line-height:1.55}
-.road-bed{stroke:#333A32;stroke-width:30;fill:none;stroke-linecap:round}
-.road-edge{stroke:#667363;stroke-width:36;fill:none;stroke-linecap:round;opacity:.35}
-.road-line{stroke:#F5F0E5;stroke-width:2;fill:none;stroke-dasharray:9 12;opacity:.9}
-.road-ghost{stroke:var(--line);stroke-width:2;fill:none;stroke-dasharray:2 7}
-.junction circle.ring{fill:var(--sand);stroke:var(--accent);stroke-width:3;transition:all .3s}
-.junction circle.core{fill:var(--accent);transition:all .3s}
-.junction.is-active circle.ring{stroke:var(--ink);r:13}
-.junction.is-active circle.core{fill:var(--ink);r:6}
-.sign rect{fill:var(--ink)}.sign text{fill:var(--sand);font:600 11px var(--font-body);text-anchor:middle}
-.sign line{stroke:var(--ink);stroke-width:2}
-.junction.is-active .sign rect{fill:var(--accent)}
 .skills{padding-top:1rem}
 .skill-groups{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
 .skill-group h3{font-size:var(--step-0);font-family:var(--font-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:.2rem}
-@media (min-width:860px){.road{--road-w:140px}}
-@media (max-width:520px){.road{--road-w:44px}.milestones{margin-left:calc(var(--road-w) + .6rem)}}
+@media (min-width:860px){.road{--road-w:120px}}
+@media (max-width:520px){.road{--road-w:52px}.board{font-size:var(--step--1)}}

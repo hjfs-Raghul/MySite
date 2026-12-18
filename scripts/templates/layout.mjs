@@ -1,4 +1,5 @@
 import { html, raw, esc } from '../lib/util.mjs';
+import { socialIcon, hasIcon } from './icons.mjs';
 
 export const NAV = [
   ['Home', '/'],
@@ -7,7 +8,6 @@ export const NAV = [
   ['Explore', '/explore/'],
   ['Writing', '/writing/'],
   ['About', '/about/'],
-  ['Idea Vault', '/idea-vault/'],
 ];
 
 export const visibleSocials = (site) => (site.socials || []).filter((s) => s.url);
@@ -17,7 +17,7 @@ const isCurrent = (href, path) => (href === '/' ? path === '/' : path.startsWith
 function header(ctx, path) {
   return html`<header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="/" aria-label="${ctx.site.name}, home">${ctx.site.shortName || ctx.site.name}<span class="brand-rest"> Arumugam</span></a>
+      <a class="brand" href="/" aria-label="${ctx.site.name}, home"><img src="/assets/images/logo.svg" alt="" width="40" height="40"><span class="sr-only">${ctx.site.name}</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
@@ -36,7 +36,7 @@ function footer(ctx) {
   return html`<footer class="site-footer">
     <div class="wrap">
       <ul class="social-links" aria-label="Social links">
-        ${socials.map((s) => html`<li><a href="${s.url}" rel="me noopener noreferrer" target="_blank">${s.label}</a></li>`)}
+        ${socials.map((s) => html`<li><a${hasIcon(s.id) ? raw(' class="icon-link"') : ''} href="${s.url}" rel="me noopener noreferrer" target="_blank">${socialIcon(s)}</a></li>`)}
         ${ctx.site.email ? html`<li><a href="mailto:${ctx.site.email}">Email</a></li>` : ''}
       </ul>
       <p class="foot-line">

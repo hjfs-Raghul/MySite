@@ -3,7 +3,7 @@ title: Example idea
 kind: Idea
 status: Raw
 date: 2026-12-15
-summary: A template for the Idea Vault. Delete or edit.
+summary: A template for an idea note. Delete or edit.
 published: false
 ---
 ## The problem

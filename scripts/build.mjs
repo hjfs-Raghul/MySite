@@ -16,7 +16,7 @@ import { notFoundPage } from './templates/notfound.mjs';
 import { projectsIndex, projectPage } from './templates/projects.mjs';
 import { exploreIndex } from './templates/explore.mjs';
 import { writingIndex, writingPage } from './templates/writing.mjs';
-import { ideasIndex, ideaPage } from './templates/ideas.mjs';
+import { redirectPage, ideaPage } from './templates/ideas.mjs';
 import { validateOutput } from './validate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -42,7 +42,7 @@ const copyDir = (from, to) => {
 };
 
 // ---- assets: CSS bundle, JS modules, images/uploads ----
-const cssOrder = ['base.css', 'components.css', 'transitions.css', 'portfolio.css', 'explore.css', 'theme-professional.css', 'theme-crazy.css'];
+const cssOrder = ['base.css', 'components.css', 'transitions.css', 'portfolio.css', 'explore.css', 'writing.css', 'theme-professional.css', 'theme-crazy.css'];
 const css = cssOrder.map((f) => fs.readFileSync(path.join(ROOT, 'src/css', f), 'utf8')).join('\n');
 fs.mkdirSync(path.join(OUT, 'assets/css'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'assets/css/site.css'), css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n{2,}/g, '\n'));
@@ -82,8 +82,10 @@ write('/writing/', writingIndex(ctx));
 collections.writing.forEach((w) => write(`/writing/${w.slug}/`, writingPage(ctx, w)));
 const aboutHtml = aboutPage(ctx);
 if (aboutHtml) write('/about/', aboutHtml);
-write('/idea-vault/', ideasIndex(ctx));
-collections.ideas.forEach((i) => write(`/idea-vault/${i.slug}/`, ideaPage(ctx, i)));
+collections.ideas.forEach((i) => write(`/writing/ideas/${i.slug}/`, ideaPage(ctx, i)));
+// Old Idea Vault URLs redirect into Writing (not listed in the sitemap).
+write('/idea-vault/', redirectPage(site, '/writing/'), { sitemap: false });
+collections.ideas.forEach((i) => write(`/idea-vault/${i.slug}/`, redirectPage(site, `/writing/ideas/${i.slug}/`), { sitemap: false }));
 write('/404.html', notFoundPage(ctx), { sitemap: false });
 
 // ---- sitemap + robots (never list previews) ----

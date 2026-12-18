@@ -7,6 +7,7 @@ import { highlight } from '../lib/highlight.mjs';
 import { layout } from './layout.mjs';
 import { pageHead, tagList, draftBadge, breadcrumbLd } from './components.mjs';
 
+const pad = (n) => String(n).padStart(2, '0');
 const lower = (t) => asArray(t).map((x) => String(x).toLowerCase());
 const LANGS = [
   ['html', 'HTML'],
@@ -24,14 +25,15 @@ function srcdoc(n) {
   );
 }
 
-function note(n, ctx) {
+function note(n, ctx, i, all) {
   const langs = LANGS.filter(([k]) => n[k]);
   const height = Math.min(520, Math.max(200, Number(n.height) || 320));
-  return html`<li class="ui-note" id="${n.slug}" data-tags="${lower(n.tags).join(' ')}" data-note>
+  const next = all[i + 1];
+  return html`<li class="ui-note" id="${n.slug}" data-note>
     <header class="note-head">
-      <h2>${n.title} ${draftBadge(n, ctx)}</h2>
+      <p class="lesson-eyebrow"><span class="lesson-num">Lesson ${pad(i + 1)}</span>${n.level ? html`<span class="level lv-${String(n.level).toLowerCase()}">${n.level}</span>` : ''} ${draftBadge(n, ctx)}</p>
+      <h2>${n.title}</h2>
       <p class="note-sum">${n.summary}</p>
-      ${n.usedOn ? html`<p class="used-on"><span>Used for</span> ${n.usedOn}</p>` : ''}
       ${tagList(n.tags)}
     </header>
     <div class="note-grid">
@@ -58,28 +60,27 @@ function note(n, ctx) {
       <summary>View details</summary>
       <div class="note-text prose">${raw(renderMarkdown(n.body))}</div>
     </details>` : ''}
+    ${next ? html`<p class="next-lesson"><a href="#${next.slug}">Next lesson: ${next.title} <span aria-hidden="true">→</span></a></p>` : ''}
   </li>`;
 }
 
 export function exploreIndex(ctx) {
   const { site, collections } = ctx;
   const notes = collections['ui-notes'];
-  const allTags = [...new Set(notes.flatMap((i) => lower(i.tags)))].sort();
+  const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
+  const groups = LEVELS.map((lv) => [lv, notes.map((n, i) => [n, i]).filter(([n]) => n.level === lv)]).filter(([, g]) => g.length);
+  const ungrouped = notes.map((n, i) => [n, i]).filter(([n]) => !LEVELS.includes(n.level));
+  if (ungrouped.length) groups.push(['More', ungrouped]);
 
   const main = html`
-  ${pageHead({ eyebrow: 'Explore', title: 'UI code notes', lede: 'Notes to myself on interface code I use, with the running result right beside the code. Carousels, animations and the trickier CSS from this site.' })}
-  <div class="wrap explore">
+  ${pageHead({ eyebrow: 'Explore', title: 'Learn UI code', lede: 'Short lessons on interface code. See it run, read the code, copy it.' })}
+  <div class="wrap explore lessons">
     ${notes.length
-      ? html`<nav class="note-index" aria-label="Notes on this page"><ul>${notes.map((n) => html`<li><a href="#${n.slug}">${n.title}</a></li>`)}</ul></nav>
-      ${allTags.length
-        ? html`<div class="filters" data-needs-js hidden data-tag-filter>
-            <button type="button" class="chip is-on" data-tag="" aria-pressed="true">All topics</button>
-            ${allTags.map((t) => html`<button type="button" class="chip" data-tag="${t}" aria-pressed="false">${t}</button>`)}
-          </div>`
-        : ''}
-      <p class="muted">Each demo runs in an isolated sandbox. The code shown is exactly the code that runs, wrapped in a tiny reset (box-sizing, zero margin, base font and colours).</p>
-      <ul class="note-list">${notes.map((n) => note(n, ctx))}</ul>`
-      : html`<p class="empty">UI notes will be added here soon.</p>`}
+      ? html`<nav class="lesson-nav" aria-label="Lessons" data-lesson-nav>
+        ${groups.map(([lv, g]) => html`<div class="ln-group"><h2 class="ln-level">${lv}</h2><ol>${g.map(([n, i]) => html`<li><a href="#${n.slug}" data-lesson-link><span class="num">${pad(i + 1)}</span><span>${n.title}</span></a></li>`)}</ol></div>`)}
+      </nav>
+      <ol class="note-list">${notes.map((n, i) => note(n, ctx, i, notes))}</ol>`
+      : html`<p class="empty">Lessons will be added here soon.</p>`}
   </div>`;
 
   const ld = [
@@ -87,7 +88,7 @@ export function exploreIndex(ctx) {
     {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: 'UI code notes',
+      name: 'Learn UI code',
       itemListElement: notes.map((n, i) => ({
         '@type': 'ListItem',
         position: i + 1,
@@ -105,8 +106,8 @@ export function exploreIndex(ctx) {
   ];
 
   return layout(ctx, {
-    title: 'UI code notes',
-    description: `UI code notes by ${site.name}: a scroll-snap carousel, a card-to-page hero transition, scroll-drawn SVG road and other CSS and JavaScript patterns, each with a live demo beside the code.`,
+    title: 'Learn UI code',
+    description: `Short UI code lessons by ${site.name}: flip cards, glass effects, scroll-snap carousel, card-to-page transitions and more CSS and JavaScript, each with a live demo beside the code.`,
     path: '/explore/',
     pageId: 'explore',
     main,

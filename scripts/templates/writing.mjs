@@ -4,47 +4,82 @@ import { layout } from './layout.mjs';
 import { pageHead, tagList, draftBadge, writingRow, typeLabel, breadcrumbLd } from './components.mjs';
 import { byDateDesc } from '../lib/content.mjs';
 
+const CATS = [
+  ['article', 'Articles'],
+  ['note', 'Notes'],
+  ['thought', 'Quick thoughts'],
+  ['quote', 'Quotes'],
+  ['idea', 'Ideas'],
+];
+const TILTS = [-2.2, 1.6, -1, 2.4, -1.8, 0.9, -2.6, 1.3];
+
+// Everything that can be pinned on the board: writing items plus ideas (the former Idea Vault).
+export function boardItems(ctx) {
+  const w = ctx.collections.writing.map((x) => ({ ...x, cat: x.type, href: `/writing/${x.slug}/` }));
+  const i = ctx.collections.ideas.map((x) => ({ ...x, cat: 'idea', href: `/writing/ideas/${x.slug}/` }));
+  return [...w, ...i].sort(byDateDesc);
+}
+
+function sticky(it, n, ctx) {
+  const tilt = TILTS[n % TILTS.length];
+  const quote = it.cat === 'quote';
+  const label = typeLabel(it.cat);
+  const full = it.cat === 'article'
+    ? html`<p class="lede">${it.summary}</p>`
+    : html`${quote && it.author ? html`<p class="q-by">— ${it.author}</p>` : ''}<div class="prose">${raw(renderMarkdown(it.body || ''))}</div>`;
+  return html`<li class="sticky cat-${it.cat}" data-cat="${it.cat}" style="--tilt:${tilt}deg">
+    <a class="sticky-link" href="${it.href}" data-open="${it.slug}" data-title="${it.title}" data-label="${label}" data-date="${it.date ? formatDate(it.date) : ''}">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="s-cat">${label}${it.cat === 'idea' && it.status ? html` · ${it.status}` : ''} ${draftBadge(it, ctx)}</span>
+      ${quote
+        ? html`<span class="s-quote">“${it.title}”</span>${it.author ? html`<span class="s-by">— ${it.author}</span>` : ''}`
+        : html`<span class="s-title">${it.title}</span>${it.summary ? html`<span class="s-sum">${it.summary}</span>` : ''}`}
+      ${!quote && it.date ? html`<span class="s-date"><time datetime="${isoDate(it.date)}">${formatDate(it.date)}</time></span>` : ''}
+    </a>
+    <template data-body>${full}</template>
+  </li>`;
+}
+
 export function writingIndex(ctx) {
   const { site } = ctx;
-  const all = [...ctx.collections.writing].sort(byDateDesc);
-  const articles = all.filter((w) => w.type === 'article');
-  const lead = articles.find((a) => a.featured) || articles[0];
-  const more = articles.filter((a) => a !== lead).slice(0, 4);
+  const items = boardItems(ctx);
+  const present = CATS.filter(([k]) => items.some((i) => i.cat === k));
 
   const main = html`
-  ${pageHead({ eyebrow: 'Writing', title: 'Articles, notes and quick thoughts', lede: 'Long reads, things I learned this week, and passing observations.' })}
-  <div class="wrap writing-layout">
-    <section class="editorial" aria-label="Editorial">
-      ${lead
-        ? html`<article class="lead-story">
-            ${lead.cover ? html`<img src="${lead.cover}" alt="${lead.coverAlt || ''}" width="1280" height="800" loading="lazy" decoding="async">` : ''}
-            <p class="eyebrow">${lead.category || 'Article'} · <time datetime="${isoDate(lead.date)}">${formatDate(lead.date)}</time></p>
-            <h2><a href="/writing/${lead.slug}/">${lead.title}</a></h2>
-            <p>${lead.summary}</p>
-          </article>`
-        : html`<p class="empty">No long-form articles yet. Notes and quick thoughts are in the feed.</p>`}
-      ${more.length ? html`<ul class="story-list">${more.map((a) => html`<li><p class="eyebrow">${a.category || 'Article'} · ${formatDate(a.date)}</p><h3><a href="/writing/${a.slug}/">${a.title}</a></h3><p>${a.summary}</p></li>`)}</ul>` : ''}
-    </section>
-
-    <section class="feed-col" aria-label="Chronological feed">
-      <h2 class="section-title">Feed</h2>
-      <div class="filters" data-needs-js hidden data-type-filter>
-        <button type="button" class="chip is-on" data-type="" aria-pressed="true">All</button>
-        <button type="button" class="chip" data-type="article" aria-pressed="false">Articles</button>
-        <button type="button" class="chip" data-type="note" aria-pressed="false">Notes</button>
-        <button type="button" class="chip" data-type="thought" aria-pressed="false">Quick thoughts</button>
-      </div>
-      ${all.length ? html`<ul class="feed" data-feed>${all.map((w) => writingRow(w, ctx))}</ul>` : html`<p class="empty">Nothing published yet.</p>`}
-    </section>
-  </div>`;
+  ${pageHead({ eyebrow: 'Writing', title: 'The sticky note board', lede: 'Articles, notes, quick thoughts, quotes and half-baked ideas, pinned up by colour. Click a note to open it.' })}
+  <div class="wrap">
+    <div class="legend" role="group" aria-label="Filter by category" data-needs-js hidden data-legend>
+      <button type="button" class="chip is-on" data-cat="" aria-pressed="true">All</button>
+      ${present.map(([k, l]) => html`<button type="button" class="chip cat-${k}" data-cat="${k}" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>${l}</button>`)}
+    </div>
+    <ul class="legend-static" aria-label="Colour key">${present.map(([k, l]) => html`<li class="cat-${k}"><span class="swatch" aria-hidden="true"></span>${l}</li>`)}</ul>
+    ${items.length
+      ? html`<ul class="sticky-board" data-board>${items.map((it, n) => sticky(it, n, ctx))}</ul>`
+      : html`<p class="empty">The board is empty. New notes will be pinned here soon.</p>`}
+  </div>
+  <dialog class="note-dialog" data-dialog aria-labelledby="nd-title">
+    <div class="nd-head"><p class="nd-meta"><span data-nd-label></span> <span data-nd-date></span></p><button type="button" class="nd-close" data-nd-close aria-label="Close note">×</button></div>
+    <h2 id="nd-title" data-nd-title></h2>
+    <div class="nd-body" data-nd-body></div>
+    <p class="nd-foot"><a class="btn" href="/writing/" data-nd-link>Open full page</a></p>
+  </dialog>`;
 
   return layout(ctx, {
     title: 'Writing',
-    description: `Articles, notes and quick thoughts by ${site.name}.`,
+    description: `Articles, notes, quick thoughts, quotes and unfinished ideas by ${site.name}, pinned up like sticky notes.`,
     path: '/writing/',
     pageId: 'writing',
     main,
-    ld: [breadcrumbLd(ctx, [['Home', '/'], ['Writing', '/writing/']])],
+    ld: [
+      breadcrumbLd(ctx, [['Home', '/'], ['Writing', '/writing/']]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Writing',
+        url: `${site.siteUrl}/writing/`,
+        mainEntity: { '@type': 'ItemList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.siteUrl}${it.href}`, name: it.title })) },
+      },
+    ],
   });
 }
 
@@ -69,7 +104,8 @@ export function writingPage(ctx, w) {
     <header class="page-head wrap narrow">
       <p class="eyebrow"><a href="/writing/">Writing</a> · <span class="type-badge">${typeLabel(w.type)}</span> ${draftBadge(w, ctx)}</p>
       <h1>${w.title}</h1>
-      <p class="lede">${w.summary}</p>
+      ${w.summary ? html`<p class="lede">${w.summary}</p>` : ''}
+      ${w.type === 'quote' && w.author ? html`<p class="lede">— ${w.author}</p>` : ''}
       <p class="byline"><time datetime="${isoDate(w.date)}">${formatDate(w.date)}</time> · ${readingMinutes(w.body)} min read${w.category ? html` · ${w.category}` : ''}</p>
     </header>
     <div class="wrap narrow">
@@ -90,7 +126,7 @@ export function writingPage(ctx, w) {
 
   return layout(ctx, {
     title: w.title,
-    description: w.summary,
+    description: w.summary || (w.author ? `${w.title} — ${w.author}` : w.title),
     path: `/writing/${w.slug}/`,
     pageId: 'article',
     main,
@@ -102,7 +138,7 @@ export function writingPage(ctx, w) {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
         headline: w.title,
-        description: w.summary,
+        description: w.summary || w.title,
         datePublished: isoDate(w.date),
         author: { '@type': 'Person', name: site.name },
         mainEntityOfPage: url,

@@ -7,7 +7,7 @@ import { parseDate, asArray } from './util.mjs';
 export const ENUMS = {
   projectCategory: ['Android Apps', 'Mobile Apps', 'Web Applications', 'Experiments', 'Prototypes'],
   projectStatus: ['Planned', 'In development', 'Live', 'Maintained', 'Paused', 'Archived'],
-  writingType: ['article', 'note', 'thought'],
+  writingType: ['article', 'note', 'thought', 'quote'],
   ideaKind: ['Idea', 'Problem', 'Observation', 'Research', 'Experiment', 'Parked', 'Rejected'],
   ideaStatus: ['Raw', 'Exploring', 'Parked', 'Rejected', 'Became a project'],
 };
@@ -75,7 +75,7 @@ export function loadAll(root, { includeDrafts = false } = {}) {
         slugs.add(slug);
 
         if (item.published) {
-          for (const f of schema.required) if (item[f] === undefined || item[f] === '') errors.push(`${rel}: missing required field "${f}"`);
+          for (const f of schema.required) if (!(name === 'writing' && item.type === 'quote' && f === 'summary') && (item[f] === undefined || item[f] === '')) errors.push(`${rel}: missing required field "${f}"`);
           for (const [f, enumKey] of Object.entries(schema.enums)) {
             if (item[f] && !ENUMS[enumKey].includes(item[f])) errors.push(`${rel}: "${f}" must be one of: ${ENUMS[enumKey].join(', ')} (got "${item[f]}")`);
           }

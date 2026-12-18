@@ -75,17 +75,15 @@
 [data-theme="crazy"] .lead-story img{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--accent)}
 [data-theme="crazy"] .feed-item{border-top:2px dashed var(--ink)}
 [data-theme="crazy"] .feed-item:hover{transform:translateX(8px);transition:transform .2s}
-[data-theme="crazy"] .idea{border-top:2px solid var(--ink)}
-[data-theme="crazy"] .idea:nth-child(even){margin-left:clamp(0rem,8vw,5rem);transform:rotate(.4deg)}
 [data-theme="crazy"] .prose{font-size:1rem}
 
-/* Portfolio road: scrappier, zig-zag details */
-[data-theme="crazy"] .road-edge{display:none}
-[data-theme="crazy"] .road-bed{stroke-width:20;stroke-linecap:butt}
-[data-theme="crazy"] .road-line{stroke:var(--accent);stroke-width:3}
-[data-theme="crazy"] .sign{transform-box:fill-box;transform-origin:center;transform:rotate(-6deg)}
+/* Portfolio railway: scrappier boards and platforms */
+[data-theme="crazy"] .road{--rail:var(--accent);--sleeper:var(--ink)}
+[data-theme="crazy"] .board{border-radius:0;transform:rotate(-1.5deg);box-shadow:4px 4px 0 var(--accent);text-transform:uppercase;letter-spacing:.05em}
+[data-theme="crazy"] .ms.is-active .board{background:var(--accent);box-shadow:4px 4px 0 var(--ink)}
+[data-theme="crazy"] .ms-item::before{border-radius:0;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
 @media (min-width:860px){
-  [data-theme="crazy"] .ms-item:nth-child(even) .ms{margin-left:clamp(1rem,7vw,5rem);transform:rotate(.6deg)}
+  [data-theme="crazy"] .ms-item:nth-child(even) .ms{transform:rotate(.6deg)}
   [data-theme="crazy"] .ms-item:nth-child(odd) .ms{transform:rotate(-.5deg)}
 }
 [data-theme="crazy"] .ms.is-active{box-shadow:10px 10px 0 var(--accent)}
@@ -126,3 +124,29 @@ html[data-theme="crazy"]{overflow-x:clip}
 [data-theme="crazy"] .tablist [role=tab]{border:2px solid var(--ink);border-radius:0}
 [data-theme="crazy"] .tablist [role=tab][aria-selected=true]{transform:rotate(-2deg)}
 [data-theme="crazy"] .note-index a{text-transform:uppercase;font-size:.78rem}
+
+/* Logo + icon links in the crazy theme */
+[data-theme="crazy"] .brand img{border-radius:0;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--accent)}
+@media (min-width:1000px){[data-theme="crazy"] .brand{writing-mode:horizontal-tb;transform:none}}
+[data-theme="crazy"] .icon-link{border-radius:0;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--surface);color:var(--ink)}
+[data-theme="crazy"] .icon-link:hover{background:var(--accent);color:#fff;transform:rotate(-6deg) scale(1.08)}
+[data-theme="crazy"] .site-footer .icon-link{border-color:var(--sand);color:var(--sand);box-shadow:3px 3px 0 var(--accent);background:transparent}
+
+/* Lessons in the crazy theme */
+[data-theme="crazy"] .lesson-nav a{border-radius:0;border:2px solid transparent;text-transform:uppercase;font-size:.72rem;letter-spacing:.04em}
+[data-theme="crazy"] .lesson-nav a.is-current{background:var(--accent);color:#fff;transform:rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink)}
+@media (min-width:1000px){[data-theme="crazy"] .lesson-nav{top:1.5rem;max-height:calc(100vh - 3rem)}}
+[data-theme="crazy"] .level{border-radius:0;border:2px solid var(--ink);color:var(--ink);background:var(--sand);transform:rotate(-2deg);box-shadow:2px 2px 0 var(--ink)}
+[data-theme="crazy"] .lesson-num{background:var(--ink);color:var(--sand);padding:.1rem .5rem}
+[data-theme="crazy"] .demo-col{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:0}
+[data-theme="crazy"] .next-lesson a{background:var(--ink);color:var(--sand);padding:0 1rem;transform:rotate(-1deg)}
+
+/* Writing board in the crazy theme: pegboard, harder shadows, wilder tilt */
+[data-theme="crazy"] .sticky-board{border:4px solid var(--ink);border-radius:0;--cork:#F5F0E5;box-shadow:10px 10px 0 var(--ink);
+  background:radial-gradient(var(--ink) 1.6px,transparent 2px) 0 0/22px 22px,var(--cork)}
+[data-theme="crazy"] .sticky{transform:rotate(calc(var(--tilt,0deg) * 1.8))}
+[data-theme="crazy"] .sticky-link{border:2px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 var(--ink)}
+[data-theme="crazy"] .sticky:hover .sticky-link{box-shadow:10px 10px 0 var(--ink)}
+[data-theme="crazy"] .pin{border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+[data-theme="crazy"] .note-dialog{border:3px solid var(--ink);border-radius:0;box-shadow:12px 12px 0 var(--ink)}
+[data-theme="crazy"] .legend .chip{border:2px solid var(--ink);border-radius:0}
