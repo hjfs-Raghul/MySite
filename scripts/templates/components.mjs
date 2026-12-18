@@ -18,13 +18,14 @@ export const pageHead = ({ eyebrow, title, lede }) => html`<div class="page-head
 
 export const projectCard = (p, ctx) => html`<article class="card project-card" data-category="${p.category}" data-status="${p.status}">
   <a class="card-media" href="/projects/${p.slug}/" tabindex="-1" aria-hidden="true">
-    <img src="${p.cover || '/assets/images/cover-placeholder.png'}" alt="" width="1280" height="800" loading="lazy" decoding="async">
+    <img src="${p.cover || '/assets/images/cover-placeholder.png'}" alt="" width="1280" height="800" loading="lazy" decoding="async" style="view-transition-name:cover-${p.slug}">
   </a>
   <div class="card-body">
     <p class="eyebrow">${p.category} · ${p.status} ${draftBadge(p, ctx)}</p>
     <h3><a href="/projects/${p.slug}/">${p.title}</a></h3>
     <p>${p.summary}</p>
     ${tagList(asArray(p.tech).slice(0, 4))}
+    <a class="card-more" href="/projects/${p.slug}/">View details<span class="sr-only"> of ${p.title}</span> →</a>
   </div>
 </article>`;
 

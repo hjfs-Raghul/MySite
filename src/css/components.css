@@ -27,13 +27,13 @@
 
 /* ===== Home ===== */
 .hero{display:grid;gap:2rem;align-items:center;padding-block:clamp(2rem,6vw,5rem)}
-.hero-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg-alt);cursor:default;-webkit-tap-highlight-color:transparent;user-select:none}
+.hero-portrait img{display:block;width:min(100%,280px);margin-inline:auto;aspect-ratio:8/13;object-fit:cover;object-position:center 18%;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg-alt);cursor:default;-webkit-tap-highlight-color:transparent;user-select:none}
 .hero h1{font-size:clamp(2.4rem,1.5rem + 5vw,4.6rem);margin-bottom:.3em}
 .h1-line{display:inline-block}
 .tagline{font:italic 500 var(--step-1)/1.4 var(--font-display);color:var(--accent);margin-bottom:1rem}
 .hero-links{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.2rem;margin-top:1.2rem}
 .hero-links a{display:inline-block;padding:.6rem 0;min-height:44px}
-@media (min-width:760px){.hero{grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem)}.hero-portrait img{aspect-ratio:4/5;max-height:80vh}}
+@media (min-width:760px){.hero{grid-template-columns:1fr 1.6fr;gap:clamp(2rem,5vw,4rem)}.hero-portrait img{width:100%;max-width:none;aspect-ratio:8/13;max-height:80vh;margin-inline:0}}
 .home-sections{padding-block:2rem}
 .section-grid{list-style:none;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
 .section-tile{display:flex;flex-direction:column;gap:.4rem;height:100%;padding:1.2rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;transition:transform .2s,border-color .2s}
@@ -130,3 +130,5 @@ section.wrap{padding-block:2rem}
 @keyframes nfwalk{from{transform:translate(70px,205px)}to{transform:translate(330px,205px)}}
 @keyframes nfq{50%{transform:translateY(-6px)}}
 @keyframes nfleg{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+
+.card-more{display:inline-block;margin-top:.7rem;min-height:44px;padding-top:.6rem;font-weight:600;font-size:var(--step--1);color:var(--accent)}

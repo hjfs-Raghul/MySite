@@ -7,8 +7,9 @@ featured: true
 published: true
 order: 4
 date: ''
-cover: /assets/images/cover-placeholder.png
-coverAlt: Cover image for the Provincy Cricket app
+cover: /assets/images/projects/provincy-cricket.png
+og: /assets/images/projects/provincy-cricket-og.png
+coverAlt: Illustration of a cricket over scorecard beside a top-down view of a cricket field
 screenshots:
   - /assets/images/shot-placeholder-1.png
   - /assets/images/shot-placeholder-2.png

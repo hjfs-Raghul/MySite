@@ -79,7 +79,7 @@ export function projectPage(ctx, p) {
       </ul>
     </div>
     <div class="wrap case">
-      <img class="case-cover" src="${p.cover || '/assets/images/cover-placeholder.png'}" alt="${p.coverAlt || `${p.title} cover image`}" width="${p.cover && p.cover.includes('/projects/') ? 1280 : 1024}" height="${p.cover && p.cover.includes('/projects/') ? 800 : 1536}" decoding="async" fetchpriority="high">
+      <img class="case-cover" src="${p.cover || '/assets/images/cover-placeholder.png'}" alt="${p.coverAlt || `${p.title} cover image`}" width="${p.cover && p.cover.includes('/projects/') ? 1280 : 1024}" height="${p.cover && p.cover.includes('/projects/') ? 800 : 1536}" decoding="async" fetchpriority="high" style="view-transition-name:cover-${p.slug}">
       ${section('Overview', para(p.body))}
       ${section('Why I built it', para(p.problem))}
       ${section('Who it is for', para(p.audience))}

@@ -35,7 +35,7 @@
 [data-theme="crazy"] .hero-portrait img{border-radius:0;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--accent);transform:rotate(-3deg);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
 [data-theme="crazy"] .hero-portrait img:hover{transform:rotate(3deg) scale(1.04)}
 @media (min-width:760px){
-  [data-theme="crazy"] .hero{grid-template-columns:1fr 1fr}
+  [data-theme="crazy"] .hero{grid-template-columns:1fr 1.6fr}
   [data-theme="crazy"] .hero-copy{margin-left:-2rem;position:relative;z-index:1}
 }
 [data-theme="crazy"] .h1-line:nth-child(2){margin-left:clamp(.5rem,4vw,3rem);-webkit-text-stroke:2px var(--ink);color:transparent;transition:color .3s}

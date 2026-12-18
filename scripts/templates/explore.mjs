@@ -54,7 +54,10 @@ function note(n, ctx) {
         <iframe class="demo" title="Live output: ${n.title}" sandbox="allow-scripts" loading="lazy" style="height:${height}px" srcdoc="${srcdoc(n)}"></iframe>
       </div>
     </div>
-    <div class="note-text prose">${raw(renderMarkdown(n.body))}</div>
+    ${n.body ? html`<details class="note-more">
+      <summary>View details</summary>
+      <div class="note-text prose">${raw(renderMarkdown(n.body))}</div>
+    </details>` : ''}
   </li>`;
 }
 
@@ -103,7 +106,7 @@ export function exploreIndex(ctx) {
 
   return layout(ctx, {
     title: 'UI code notes',
-    description: `UI code notes by ${site.name}: a scroll-snap carousel, hero animation, scroll-drawn SVG road and other CSS and JavaScript patterns, each with a live demo beside the code.`,
+    description: `UI code notes by ${site.name}: a scroll-snap carousel, a card-to-page hero transition, scroll-drawn SVG road and other CSS and JavaScript patterns, each with a live demo beside the code.`,
     path: '/explore/',
     pageId: 'explore',
     main,

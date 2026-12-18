@@ -7,7 +7,7 @@
 .ms-item{padding-bottom:clamp(2rem,6vw,4rem)}
 .ms{padding:1.2rem 1.3rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .3s,box-shadow .3s,opacity .5s,transform .5s}
 .ms.is-active{border-color:var(--accent);box-shadow:0 10px 30px -18px rgba(51,58,50,.5)}
-.js .ms.pre{opacity:0;transform:translateY(16px)}
+.js .ms.pre{opacity:1}
 .ms-meta{display:flex;flex-wrap:wrap;gap:.3rem .7rem;font:600 var(--step--1) var(--font-body);color:var(--muted);margin-bottom:.4rem}
 .ms-type{text-transform:uppercase;letter-spacing:.08em}
 .ms-now{background:var(--accent);color:#fff;border-radius:999px;padding:0 .6rem}

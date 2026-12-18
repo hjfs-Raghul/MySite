@@ -1,0 +1,11 @@
+/* Shared-element page transitions (cross-document View Transitions).
+   A project card image/title carries the same view-transition-name as its big twin on the detail page,
+   so the browser morphs one into the other. Browsers without support just navigate normally. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .site-header{view-transition-name:site-header}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+  ::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(site-header),::view-transition-new(site-header){animation:none;mix-blend-mode:normal}
+  ::view-transition-image-pair(*){isolation:auto}
+}

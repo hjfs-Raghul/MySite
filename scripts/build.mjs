@@ -42,7 +42,7 @@ const copyDir = (from, to) => {
 };
 
 // ---- assets: CSS bundle, JS modules, images/uploads ----
-const cssOrder = ['base.css', 'components.css', 'portfolio.css', 'explore.css', 'theme-professional.css', 'theme-crazy.css'];
+const cssOrder = ['base.css', 'components.css', 'transitions.css', 'portfolio.css', 'explore.css', 'theme-professional.css', 'theme-crazy.css'];
 const css = cssOrder.map((f) => fs.readFileSync(path.join(ROOT, 'src/css', f), 'utf8')).join('\n');
 fs.mkdirSync(path.join(OUT, 'assets/css'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'assets/css/site.css'), css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n{2,}/g, '\n'));

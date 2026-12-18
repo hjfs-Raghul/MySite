@@ -24,3 +24,10 @@
 .demo-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.4rem .8rem;background:var(--bg-alt);border-bottom:1px solid var(--line);font:600 var(--step--1) var(--font-body);color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
 iframe.demo{display:block;width:100%;border:0;background:#F5F0E5}
 .note-text{margin-top:1.4rem}
+
+.note-more{margin-top:1rem;border-top:1px solid var(--line)}
+.note-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem;font-weight:600;color:var(--accent);list-style:none}
+.note-more>summary::-webkit-details-marker{display:none}
+.note-more>summary::after{content:"+";font-size:1.3em;line-height:1}
+.note-more[open]>summary::after{content:"\2212"}
+.note-more .note-text{margin-top:.4rem}
