@@ -4,7 +4,7 @@ kind: Idea
 status: Raw
 date: 2026-12-15
 summary: A template for the Idea Vault. Delete or edit.
-published: true
+published: false
 ---
 ## The problem
 
