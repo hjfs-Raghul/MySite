@@ -11,9 +11,28 @@ const KW = {
 };
 const ALIAS = { javascript: 'js', ts: 'js', typescript: 'js', jsx: 'js', python: 'py', bash: 'sh', shell: 'sh', yml: 'yaml' };
 
+function highlightHtml(code) {
+  // comments, tags with attributes, and everything else escaped
+  const re = /(<!--[\s\S]*?-->)|(<\/?)([A-Za-z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)(\/?>)/g;
+  let out = '';
+  let last = 0;
+  let m;
+  while ((m = re.exec(code))) {
+    out += esc(code.slice(last, m.index));
+    if (m[1]) out += `<span class="tk-c">${esc(m[1])}</span>`;
+    else {
+      const attrs = esc(m[4]).replace(/([\w:-]+)(=)(&quot;.*?&quot;|&#39;.*?&#39;)/g, '<span class="tk-n">$1</span>$2<span class="tk-s">$3</span>');
+      out += `${esc(m[2])}<span class="tk-k">${esc(m[3])}</span>${attrs}${esc(m[5])}`;
+    }
+    last = m.index + m[0].length;
+  }
+  return out + esc(code.slice(last));
+}
+
 export function highlight(code, lang = '') {
   let key = String(lang).toLowerCase();
   key = ALIAS[key] || key;
+  if (key === 'html' || key === 'svg' || key === 'xml') return highlightHtml(code);
   if (!['js', 'java', 'py', 'sh', 'yaml', 'json', 'css'].includes(key)) return esc(code);
 
   const hashComments = ['py', 'sh', 'yaml'].includes(key);

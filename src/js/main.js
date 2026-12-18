@@ -24,6 +24,6 @@ if (page === 'projects') {
 if (page === 'writing') load('./filters.js', 'initFeedFilter');
 if (page === 'explore') {
   load('./filters.js', 'initTagFilter');
-  load('./snippets.js', 'initSnippets');
+  load('./uinotes.js', 'initUiNotes');
 }
 if (page === 'article') load('./share.js', 'initShare');

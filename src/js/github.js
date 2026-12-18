@@ -48,10 +48,14 @@ const ago = (iso) => {
 };
 const fail = (box, user, what) => box.replaceChildren(h('p', { class: 'gh-note' }, `${what} couldn't be loaded right now. `, h('a', { href: `https://github.com/${user}`, target: '_blank', rel: 'noopener noreferrer', text: 'See it on GitHub' }), '.'));
 
-async function repos(box, user) {
+async function repos(box, user, keys) {
   const data = await cached(`gh:repos:${user}`, `${API}/users/${user}/repos?sort=pushed&per_page=100&type=owner`);
-  const list = data.filter((r) => !r.fork && !r.archived).slice(0, 8);
-  if (!list.length) return box.replaceChildren(h('p', { class: 'gh-note', text: 'No public repositories to show yet.' }));
+  const norm = (n) => n.toLowerCase().replace(/[^a-z0-9]/g, '');
+  // Only the project repositories (matched by name keywords from the site config), in the same order as the keywords.
+  const list = keys
+    .map((k) => data.find((r) => !r.fork && norm(r.name).includes(norm(k))))
+    .filter((r, i, a) => r && a.indexOf(r) === i);
+  if (!list.length) return box.replaceChildren(h('p', { class: 'gh-note', text: 'Project repositories are not available to list right now.' }));
   box.replaceChildren(
     h(
       'ul',
@@ -69,58 +73,34 @@ async function repos(box, user) {
   );
 }
 
-function describe(e) {
-  const repo = e.repo?.name?.replace(/^[^/]+\//, '') ?? '';
-  const p = e.payload || {};
-  switch (e.type) {
-    case 'PushEvent': {
-      const n = p.size ?? p.commits?.length ?? 0;
-      return `Pushed ${n || ''} commit${n === 1 ? '' : 's'} to ${repo}`.replace('  ', ' ');
-    }
-    case 'PullRequestEvent': return `${p.action === 'closed' && p.pull_request?.merged ? 'Merged' : cap(p.action)} a pull request in ${repo}`;
-    case 'IssuesEvent': return `${cap(p.action)} an issue in ${repo}`;
-    case 'CreateEvent': return `Created ${p.ref_type}${p.ref ? ` ${p.ref}` : ''} in ${repo}`;
-    case 'DeleteEvent': return `Deleted ${p.ref_type} in ${repo}`;
-    case 'WatchEvent': return `Starred ${repo}`;
-    case 'ForkEvent': return `Forked ${repo}`;
-    case 'ReleaseEvent': return `Published a release in ${repo}`;
-    default: return `${e.type.replace(/Event$/, '')} in ${repo}`;
-  }
-}
-const cap = (s = '') => s.charAt(0).toUpperCase() + s.slice(1);
-
-async function events(box, user) {
-  const data = await cached(`gh:events:${user}`, `${API}/users/${user}/events/public?per_page=30`);
-  const list = data.slice(0, 10);
-  if (!list.length) return box.replaceChildren(h('p', { class: 'gh-note', text: 'No recent public activity.' }));
-  box.replaceChildren(
-    h('ul', { class: 'gh-events' }, list.map((e) => h('li', {}, h('span', { text: describe(e) }), h('time', { datetime: e.created_at, text: ago(e.created_at) })))),
-    h('p', { class: 'gh-note', text: 'GitHub only exposes roughly the last 90 days or 300 public events, and events can be delayed. This is recent activity, not a lifetime history.' }),
-  );
-}
-
-// Heatmap: third-party aggregator of the public contribution calendar. Optional and may be unavailable.
+// Heatmap of the last 30 days: community API that reads GitHub's public contribution calendar (optional, may be unavailable).
 async function heat(box, user) {
   const data = await cached(`gh:heat:${user}`, `https://github-contributions-api.jogruber.de/v4/${user}?y=last`);
-  const days = data.contributions;
-  if (!Array.isArray(days) || !days.length) throw new Error('empty');
+  const all = data.contributions;
+  if (!Array.isArray(all) || !all.length) throw new Error('empty');
+  const days = all.slice(-30);
   const first = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
-  const grid = h('div', { class: 'heat', role: 'img', 'aria-label': `Contribution heatmap, ${days.reduce((a, d) => a + d.count, 0)} contributions in the last year` });
-  for (let i = 0; i < first; i++) grid.append(h('i', { style: 'visibility:hidden' }));
-  days.forEach((d) => grid.append(h('i', { 'data-l': String(Math.min(4, d.level ?? 0)), title: `${d.count} on ${d.date}` })));
   const total = days.reduce((a, d) => a + d.count, 0);
-  box.replaceChildren(h('div', { class: 'heat-scroll' }, grid), h('p', { class: 'gh-note', text: `${total} public contributions in the last year, via a community API that reads GitHub's public contribution calendar.` }));
+  const grid = h('div', { class: 'heat', role: 'img', 'aria-label': `Contribution heatmap for the last 30 days, ${total} contributions` });
+  for (let i = 0; i < first; i++) grid.append(h('i', { style: 'visibility:hidden' }));
+  days.forEach((d) => grid.append(h('i', { 'data-l': String(Math.min(4, d.level ?? 0)), title: `${d.count} contribution${d.count === 1 ? '' : 's'} on ${d.date}` })));
+  const legend = h('p', { class: 'heat-legend', 'aria-hidden': 'true' }, 'Less ', ...[0, 1, 2, 3, 4].map((l) => h('i', { 'data-l': String(l) })), ' More');
+  box.replaceChildren(
+    h('div', { class: 'heat-scroll' }, grid),
+    legend,
+    h('p', { class: 'gh-note', text: `${total} public contribution${total === 1 ? '' : 's'} in the last 30 days, from a community API that reads GitHub's public contribution calendar.` }),
+  );
 }
 
 export function initGithub() {
   const root = document.querySelector('[data-github]');
   if (!root) return;
   const user = root.dataset.github;
+  const keys = (root.dataset.repos || '').split(',').filter(Boolean);
   const run = (sel, fn, what) => {
     const box = root.querySelector(sel);
-    if (box) fn(box, user).catch(() => fail(box, user, what));
+    if (box) fn(box, user, keys).catch(() => fail(box, user, what));
   };
   run('[data-gh-repos]', repos, 'Repositories');
-  run('[data-gh-events]', events, 'Activity');
   run('[data-gh-heat]', heat, 'The heatmap');
 }

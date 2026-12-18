@@ -5,14 +5,14 @@ import { byDateDesc } from '../lib/content.mjs';
 
 export function homePage(ctx) {
   const { site, collections } = ctx;
-  const featuredProjects = collections.projects.filter((p) => p.featured).slice(0, 3);
+  const featuredProjects = collections.projects.filter((p) => p.featured).slice(0, 4);
   const featuredWriting = [...collections.writing].filter((w) => w.featured).sort(byDateDesc).slice(0, 2);
   const socials = visibleSocials(site);
 
   const main = html`
   <section class="hero wrap">
     <div class="hero-portrait">
-      <img src="${site.portrait}" alt="${site.portraitAlt}" width="800" height="800" fetchpriority="high" data-admin-trigger>
+      <img src="${site.portrait}" alt="${site.portraitAlt}" width="1024" height="1536" fetchpriority="high" data-admin-trigger>
     </div>
     <div class="hero-copy">
       <p class="eyebrow">${site.role}</p>
@@ -71,5 +71,5 @@ export function homePage(ctx) {
     },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.siteUrl },
   ];
-  return layout(ctx, { title: 'Home', description: site.description, path: '/', pageId: 'home', main, ld });
+  return layout(ctx, { title: 'Home', description: site.description, path: '/', pageId: 'home', main, ld, ogImage: site.ogImage });
 }

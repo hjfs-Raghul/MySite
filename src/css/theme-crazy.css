@@ -32,11 +32,11 @@
 
 /* Hero: oversized, overlapping, off-axis */
 [data-theme="crazy"] .hero{align-items:start}
-[data-theme="crazy"] .hero-portrait img{border-radius:0;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--accent);transform:rotate(-4deg);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+[data-theme="crazy"] .hero-portrait img{border-radius:0;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--accent);transform:rotate(-3deg);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
 [data-theme="crazy"] .hero-portrait img:hover{transform:rotate(3deg) scale(1.04)}
 @media (min-width:760px){
-  [data-theme="crazy"] .hero{grid-template-columns:1fr 1.4fr}
-  [data-theme="crazy"] .hero-copy{margin-left:-3rem;position:relative;z-index:1}
+  [data-theme="crazy"] .hero{grid-template-columns:1fr 1fr}
+  [data-theme="crazy"] .hero-copy{margin-left:-2rem;position:relative;z-index:1}
 }
 [data-theme="crazy"] .h1-line:nth-child(2){margin-left:clamp(.5rem,4vw,3rem);-webkit-text-stroke:2px var(--ink);color:transparent;transition:color .3s}
 [data-theme="crazy"] .h1-line:hover{animation:wobble .6s ease}
@@ -45,7 +45,7 @@
 
 /* Tiles, cards: hard shadows and a stagger */
 [data-theme="crazy"] .section-grid{counter-reset:t}
-[data-theme="crazy"] .section-tile,[data-theme="crazy"] .card,[data-theme="crazy"] .ms,[data-theme="crazy"] .lab-item,[data-theme="crazy"] .res-item,[data-theme="crazy"] .snippet,[data-theme="crazy"] .gh-repos li{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--surface)}
+[data-theme="crazy"] .section-tile,[data-theme="crazy"] .card,[data-theme="crazy"] .ms,[data-theme="crazy"] .gh-repos li{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--surface)}
 [data-theme="crazy"] .section-grid li:nth-child(odd) .section-tile{transform:rotate(-1.2deg)}
 [data-theme="crazy"] .section-grid li:nth-child(even) .section-tile{transform:rotate(1deg) translateY(14px)}
 [data-theme="crazy"] .section-tile:hover{transform:rotate(0) scale(1.03);background:var(--bg-alt)}
@@ -115,3 +115,14 @@ html[data-theme="crazy"]{overflow-x:clip}
 @media (min-width:1000px){
   [data-theme="crazy"] .theme-toggle{font-size:.68rem;padding:.6rem .3rem;max-height:9rem;white-space:nowrap;overflow:hidden}
 }
+
+/* Explore: UI notes */
+[data-theme="crazy"] .ui-note{border-top:3px solid var(--ink)}
+[data-theme="crazy"] .ui-note:nth-child(even) .note-grid{direction:rtl}
+[data-theme="crazy"] .ui-note:nth-child(even) .note-grid>*{direction:ltr}
+[data-theme="crazy"] .demo-col{border:2px solid var(--ink);box-shadow:8px 8px 0 var(--accent);border-radius:0;transform:rotate(.5deg)}
+[data-theme="crazy"] .ui-note:nth-child(even) .demo-col{transform:rotate(-.6deg)}
+[data-theme="crazy"] .demo-bar{background:var(--ink);color:var(--sand);border-bottom:2px solid var(--ink)}
+[data-theme="crazy"] .tablist [role=tab]{border:2px solid var(--ink);border-radius:0}
+[data-theme="crazy"] .tablist [role=tab][aria-selected=true]{transform:rotate(-2deg)}
+[data-theme="crazy"] .note-index a{text-transform:uppercase;font-size:.78rem}

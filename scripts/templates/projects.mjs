@@ -31,13 +31,11 @@ export function projectsIndex(ctx) {
       : html`<p class="empty">Projects will appear here soon.</p>`}
   </section>
 
-  <section class="wrap github" aria-labelledby="gh-title" data-github="${site.githubUser}">
+  <section class="wrap github" aria-labelledby="gh-title" data-github="${site.githubUser}" data-repos="${(site.githubRepoMatch || []).join(',')}">
     <h2 id="gh-title" class="section-title">From GitHub</h2>
-    <p class="muted">Public repositories and activity, fetched in your browser from GitHub's public API. If it can't load, the profile link below always works.</p>
+    <p class="muted">The public repositories behind these projects, and my contributions over the last month. Loaded in your browser from public GitHub data. If it can't load, the profile link below always works.</p>
     <div class="gh-block" data-gh-repos aria-live="polite"><p class="muted">Loading repositories…</p></div>
-    <h3>Recent public activity</h3>
-    <div class="gh-block" data-gh-events aria-live="polite"><p class="muted">Loading activity…</p></div>
-    <h3>Contribution heatmap</h3>
+    <h3>Last 30 days</h3>
     <div class="gh-block gh-heat" data-gh-heat aria-live="polite"><p class="muted">Loading heatmap…</p></div>
     <p class="more"><a href="https://github.com/${site.githubUser}" target="_blank" rel="noopener noreferrer">${site.githubUser} on GitHub</a></p>
   </section>`;
@@ -48,7 +46,15 @@ export function projectsIndex(ctx) {
     path: '/projects/',
     pageId: 'projects',
     main,
-    ld: [breadcrumbLd(ctx, [['Home', '/'], ['Projects', '/projects/']])],
+    ld: [
+      breadcrumbLd(ctx, [['Home', '/'], ['Projects', '/projects/']]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: `Projects by ${site.name}`,
+        itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.siteUrl}/projects/${p.slug}/`, name: p.title })),
+      },
+    ],
   });
 }
 
@@ -73,7 +79,7 @@ export function projectPage(ctx, p) {
       </ul>
     </div>
     <div class="wrap case">
-      <img class="case-cover" src="${p.cover || '/assets/images/cover-placeholder.png'}" alt="${p.coverAlt || `${p.title} cover image`}" width="1280" height="800" decoding="async" fetchpriority="high">
+      <img class="case-cover" src="${p.cover || '/assets/images/cover-placeholder.png'}" alt="${p.coverAlt || `${p.title} cover image`}" width="${p.cover && p.cover.includes('/projects/') ? 1280 : 1024}" height="${p.cover && p.cover.includes('/projects/') ? 800 : 1536}" decoding="async" fetchpriority="high">
       ${section('Overview', para(p.body))}
       ${section('Why I built it', para(p.problem))}
       ${section('Who it is for', para(p.audience))}
@@ -94,10 +100,23 @@ export function projectPage(ctx, p) {
     path: `/projects/${p.slug}/`,
     pageId: 'project',
     main,
-    ogImage: p.cover && p.cover.startsWith('/') ? p.cover : undefined,
+    ogImage: [p.og, p.cover].find((u) => u && String(u).startsWith('/')),
+    ogImageAlt: p.coverAlt,
     ld: [
       breadcrumbLd(ctx, [['Home', '/'], ['Projects', '/projects/'], [p.title, `/projects/${p.slug}/`]]),
-      { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, description: p.summary, author: { '@type': 'Person', name: site.name }, ...(p.repo ? { codeRepository: p.repo } : {}) },
+      {
+        '@context': 'https://schema.org',
+        '@type': p.appCategory ? 'SoftwareApplication' : 'CreativeWork',
+        name: p.title,
+        description: p.summary,
+        url: `${site.siteUrl}/projects/${p.slug}/`,
+        image: `${site.siteUrl}${[p.og, p.cover].find((u) => u && String(u).startsWith('/')) || site.ogImage}`,
+        author: { '@type': 'Person', name: site.name, url: site.siteUrl },
+        ...(p.appCategory ? { applicationCategory: p.appCategory, operatingSystem: 'Android' } : {}),
+        ...(asArray(p.tech).length ? { keywords: asArray(p.tech).join(', ') } : {}),
+        ...(p.date && isoDate(p.date) ? { dateCreated: isoDate(p.date) } : {}),
+        ...(p.repo ? { codeRepository: p.repo, sameAs: [p.repo] } : {}),
+      },
     ],
   });
 }

@@ -5,9 +5,10 @@ category: Mobile Apps
 status: In development
 featured: true
 published: true
-date: 2026-01-01
+order: 4
+date: ''
 cover: /assets/images/cover-placeholder.png
-coverAlt: Placeholder image for the Provincy Cricket app (to be replaced with a real screenshot)
+coverAlt: Cover image for the Provincy Cricket app
 screenshots:
   - /assets/images/shot-placeholder-1.png
   - /assets/images/shot-placeholder-2.png

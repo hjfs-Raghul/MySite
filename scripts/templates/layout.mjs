@@ -47,7 +47,7 @@ function footer(ctx) {
   </footer>`;
 }
 
-export function layout(ctx, { title, description, path, pageId, main, ld = [], ogImage, ogType = 'website', noindex = false }) {
+export function layout(ctx, { title, description, path, pageId, main, ld = [], ogImage, ogImageAlt, ogType = 'website', noindex = false }) {
   const site = ctx.site;
   const fullTitle = pageId === 'home' ? `${site.name}: ${site.role}` : `${title} · ${site.name}`;
   const canonical = `${site.siteUrl}${path}`;
@@ -72,10 +72,14 @@ export function layout(ctx, { title, description, path, pageId, main, ld = [], o
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(img)}">
+<meta property="og:image:alt" content="${esc(ogImageAlt || fullTitle)}">
+<meta property="og:locale" content="en_IN">
+<meta name="author" content="${esc(site.name)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(img)}">
+<meta name="twitter:image:alt" content="${esc(ogImageAlt || fullTitle)}">
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='crazy'?'crazy':'professional'}catch(e){}document.documentElement.classList.add('js')})()</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=${ctx.hash}">

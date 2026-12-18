@@ -61,7 +61,7 @@ export function initTagFilter() {
       x.classList.toggle('is-on', x === b);
       x.setAttribute('aria-pressed', String(x === b));
     });
-    $$('.lab-item, .res-item, .snippet').forEach((i) => {
+    $$('.ui-note').forEach((i) => {
       const tags = (i.dataset.tags || '').split(' ');
       i.hidden = !!b.dataset.tag && !tags.includes(b.dataset.tag);
     });

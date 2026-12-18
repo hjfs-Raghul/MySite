@@ -86,9 +86,12 @@ content:
       - { name: category, label: Category, type: select, options: { values: [Android Apps, Mobile Apps, Web Applications, Experiments, Prototypes] } }
       - { name: status, label: Status, type: select, options: { values: [Planned, In development, Live, Maintained, Paused, Archived] } }
       - { name: featured, label: Feature on homepage, type: boolean }
+      - { name: order, label: Display order (lower first), type: number }
+      - { name: appCategory, label: App type for search engines, type: select, options: { values: [GameApplication, LifestyleApplication, ProductivityApplication, EducationalApplication, UtilitiesApplication] } }
       - { name: date, label: Started, type: date }
       - { name: cover, label: Cover image, type: image }
       - { name: coverAlt, label: Cover alt text, type: string }
+      - { name: og, label: Social share image (1200x630, optional), type: image }
       - { name: screenshots, label: Screenshots, type: image, list: true }
       - { name: tech, label: Technology stack, type: string, list: true }
       - { name: repo, label: GitHub repository URL, type: string }
@@ -134,47 +137,21 @@ content:
       - { name: summary, label: Summary, type: text }
       - { name: body, label: Notes, type: rich-text }
       - { name: published, label: Published (off = draft), type: boolean, default: false }
-  - name: lab
-    label: Lab
+  - name: ui-notes
+    label: Explore - UI code notes
     type: collection
-    path: content/lab
+    path: content/ui-notes
     format: yaml-frontmatter
-    view: { fields: [title, category, published], primary: title }
+    view: { fields: [title, order, published], primary: title, sort: [order] }
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: category, label: Category, type: select, options: { values: [Experiments, Prototypes, AI experiments, Technical discoveries, Research, Learning exercises] } }
-      - { name: date, label: Date, type: date }
+      - { name: summary, label: Summary, type: text, required: true }
       - { name: tags, label: Tags, type: string, list: true }
-      - { name: summary, label: Summary, type: text }
-      - { name: link, label: Link (optional), type: string }
-      - { name: body, label: Details, type: rich-text }
-      - { name: published, label: Published (off = draft), type: boolean, default: false }
-  - name: resources
-    label: Resources
-    type: collection
-    path: content/resources
-    format: yaml-frontmatter
-    view: { fields: [title, category, published], primary: title }
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: url, label: URL, type: string, required: true }
-      - { name: category, label: Category, type: select, options: { values: [Websites, Tools, Guides, References, Reference, Learning] } }
-      - { name: tags, label: Tags, type: string, list: true }
-      - { name: description, label: Description, type: text }
-      - { name: published, label: Published (off = draft), type: boolean, default: false }
-  - name: snippets
-    label: Code snippets
-    type: collection
-    path: content/snippets
-    format: yaml-frontmatter
-    view: { fields: [title, language, published], primary: title }
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: language, label: Language, type: string, required: true }
-      - { name: summary, label: Summary, type: text }
-      - { name: tags, label: Tags, type: string, list: true }
-      - { name: code, label: Code, type: code }
-      - { name: output, label: Example output, type: text }
-      - { name: runnable, label: Allow sandboxed run (JavaScript only), type: boolean }
+      - { name: usedOn, label: Where it is used (optional), type: string }
+      - { name: order, label: Display order (lower first), type: number }
+      - { name: height, label: Demo height in px (200-520), type: number, default: 320 }
+      - { name: html, label: HTML, type: code, options: { language: html } }
+      - { name: css, label: CSS, type: code, options: { language: css } }
+      - { name: js, label: JavaScript, type: code, options: { language: javascript } }
       - { name: body, label: Explanation, type: rich-text }
       - { name: published, label: Published (off = draft), type: boolean, default: false }

@@ -1,101 +1,112 @@
-// Explore is intentionally self-contained: replacing this file (and the explore CSS/JS) redesigns the section
+// Explore: UI code notes. Each note shows its code (HTML / CSS / JS) next to the live result.
+// Self-contained on purpose: replace this file (plus explore.css and uinotes.js) to redesign the section
 // without touching the rest of the site.
-import { html, raw, asArray, formatDate, isoDate } from '../lib/util.mjs';
+import { html, raw, asArray } from '../lib/util.mjs';
 import { renderMarkdown } from '../lib/markdown.mjs';
 import { highlight } from '../lib/highlight.mjs';
 import { layout } from './layout.mjs';
 import { pageHead, tagList, draftBadge, breadcrumbLd } from './components.mjs';
-import { byDateDesc } from '../lib/content.mjs';
 
 const lower = (t) => asArray(t).map((x) => String(x).toLowerCase());
+const LANGS = [
+  ['html', 'HTML'],
+  ['css', 'CSS'],
+  ['js', 'JavaScript'],
+];
 
-function labItem(l, ctx) {
-  return html`<li class="lab-item" data-tags="${lower(l.tags).join(' ')}">
-    <p class="eyebrow">${l.category} ${l.date ? html`· <time datetime="${isoDate(l.date)}">${formatDate(l.date)}</time>` : ''} ${draftBadge(l, ctx)}</p>
-    <h3>${l.link ? html`<a href="${l.link}" target="_blank" rel="noopener noreferrer">${l.title}</a>` : l.title}</h3>
-    <p>${l.summary}</p>
-    ${l.body ? raw(renderMarkdown(l.body)) : ''}
-    ${tagList(l.tags)}
-  </li>`;
+// The demo runs in a sandboxed iframe (scripts allowed, no same-origin access, no network used by the demos).
+function srcdoc(n) {
+  const safe = (s, tag) => String(s || '').replace(new RegExp(`</(${tag})`, 'gi'), '<\\/$1');
+  return (
+    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<style>*{box-sizing:border-box}html,body{margin:0}body{font:16px/1.5 system-ui,sans-serif;background:#F5F0E5;color:#333A32}</style>' +
+    `<style>${safe(n.css, 'style')}</style><body>${n.html || ''}<script>${safe(n.js, 'script')}</script></body></html>`
+  );
 }
 
-function resourceItem(r) {
-  return html`<li class="res-item" data-tags="${lower(r.tags).join(' ')}">
-    <h4><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.title}</a></h4>
-    ${r.description ? html`<p>${r.description}</p>` : ''}
-    ${tagList(r.tags)}
-  </li>`;
-}
-
-function snippetItem(s, ctx) {
-  const lang = String(s.language || '').toLowerCase();
-  const runnable = s.runnable === true && ['js', 'javascript'].includes(lang);
-  return html`<li class="snippet" id="snippet-${s.slug}" data-tags="${lower(s.tags).join(' ')}" data-snippet>
-    <div class="snippet-head">
-      <h3>${s.title} ${draftBadge(s, ctx)}</h3>
-      <span class="lang-badge">${s.language}</span>
-    </div>
-    ${s.summary ? html`<p>${s.summary}</p>` : ''}
-    <div class="code-wrap">
-      <pre class="code" data-lang="${s.language}"><code data-snippet-code>${raw(highlight(s.code, s.language))}</code></pre>
-      <div class="code-actions">
-        <button type="button" class="btn btn-small" data-copy>Copy</button>
-        ${runnable ? html`<button type="button" class="btn btn-small" data-run>Run in sandbox</button>` : ''}
+function note(n, ctx) {
+  const langs = LANGS.filter(([k]) => n[k]);
+  const height = Math.min(520, Math.max(200, Number(n.height) || 320));
+  return html`<li class="ui-note" id="${n.slug}" data-tags="${lower(n.tags).join(' ')}" data-note>
+    <header class="note-head">
+      <h2>${n.title} ${draftBadge(n, ctx)}</h2>
+      <p class="note-sum">${n.summary}</p>
+      ${n.usedOn ? html`<p class="used-on"><span>Used for</span> ${n.usedOn}</p>` : ''}
+      ${tagList(n.tags)}
+    </header>
+    <div class="note-grid">
+      <div class="code-col" data-tabs>
+        <div class="tabbar">
+          <div role="tablist" aria-label="Code for ${n.title}" class="tablist" data-needs-js hidden>
+            ${langs.map(([k, label], i) => html`<button type="button" role="tab" id="${n.slug}-tab-${k}" aria-controls="${n.slug}-${k}" aria-selected="${i === 0 ? 'true' : 'false'}" tabindex="${i === 0 ? '0' : '-1'}" data-tab="${k}">${label}</button>`)}
+          </div>
+          <button type="button" class="btn btn-small" data-copy data-needs-js hidden>Copy</button>
+        </div>
+        ${langs.map(
+          ([k, label], i) => html`<div class="panel" id="${n.slug}-${k}" role="tabpanel" aria-labelledby="${n.slug}-tab-${k}" data-panel="${k}"${i === 0 ? '' : raw(' data-later')}>
+            <h3 class="panel-title">${label}</h3>
+            <pre class="code" data-lang="${k}" tabindex="0"><code>${raw(highlight(n[k], k))}</code></pre>
+          </div>`,
+        )}
+      </div>
+      <div class="demo-col">
+        <div class="demo-bar"><span>Live output</span><button type="button" class="btn btn-small" data-replay data-needs-js hidden>Replay</button></div>
+        <iframe class="demo" title="Live output: ${n.title}" sandbox="allow-scripts" loading="lazy" style="height:${height}px" srcdoc="${srcdoc(n)}"></iframe>
       </div>
     </div>
-    ${s.output
-      ? html`<div class="snippet-out"><p class="out-label">${runnable ? 'Output (precomputed, press Run to execute)' : 'Output (precomputed, not run in the browser)'}</p><pre class="out" data-output aria-live="polite"><code>${s.output}</code></pre></div>`
-      : ''}
-    ${s.body ? html`<div class="snippet-note">${raw(renderMarkdown(s.body))}</div>` : ''}
-    ${tagList(s.tags)}
+    <div class="note-text prose">${raw(renderMarkdown(n.body))}</div>
   </li>`;
 }
 
 export function exploreIndex(ctx) {
   const { site, collections } = ctx;
-  const lab = [...collections.lab].sort(byDateDesc);
-  const resources = collections.resources;
-  const snippets = collections.snippets;
-  const allTags = [...new Set([...lab, ...resources, ...snippets].flatMap((i) => lower(i.tags)))].sort();
-  const groups = {};
-  for (const r of resources) (groups[r.category] ||= []).push(r);
+  const notes = collections['ui-notes'];
+  const allTags = [...new Set(notes.flatMap((i) => lower(i.tags)))].sort();
 
   const main = html`
-  ${pageHead({ eyebrow: 'Explore', title: 'Inside the lab', lede: 'Experiments, a shelf of useful resources and a snippet playground. Code here is read-only and written by me.' })}
+  ${pageHead({ eyebrow: 'Explore', title: 'UI code notes', lede: 'Notes to myself on interface code I use, with the running result right beside the code. Carousels, animations and the trickier CSS from this site.' })}
   <div class="wrap explore">
-    <nav class="subnav" aria-label="Explore sections"><a href="#lab">Lab</a><a href="#resources">Resources</a><a href="#snippets">Snippets</a></nav>
-    ${allTags.length
-      ? html`<div class="filters" data-needs-js hidden data-tag-filter>
-          <button type="button" class="chip is-on" data-tag="" aria-pressed="true">All tags</button>
-          ${allTags.map((t) => html`<button type="button" class="chip" data-tag="${t}" aria-pressed="false">${t}</button>`)}
-        </div>`
-      : ''}
-
-    <section id="lab" aria-labelledby="lab-title">
-      <h2 id="lab-title" class="section-title"><span class="prompt" aria-hidden="true">&gt;_</span> Lab</h2>
-      ${lab.length ? html`<ul class="lab-list">${lab.map((l) => labItem(l, ctx))}</ul>` : html`<p class="empty">Experiments and prototypes will be posted here.</p>`}
-    </section>
-
-    <section id="resources" aria-labelledby="res-title">
-      <h2 id="res-title" class="section-title"><span class="prompt" aria-hidden="true">&gt;_</span> Resources</h2>
-      ${Object.keys(groups).length
-        ? Object.entries(groups).map(([cat, items]) => html`<h3>${cat}</h3><ul class="res-list">${items.map(resourceItem)}</ul>`)
-        : html`<p class="empty">Useful links will be collected here.</p>`}
-    </section>
-
-    <section id="snippets" aria-labelledby="snip-title">
-      <h2 id="snip-title" class="section-title"><span class="prompt" aria-hidden="true">&gt;_</span> Snippet lab</h2>
-      <p class="muted">Where a safe runtime exists (JavaScript, in an isolated sandbox with no access to this page), you can run the snippet. Other languages show precomputed output.</p>
-      ${snippets.length ? html`<ul class="snippet-list">${snippets.map((s) => snippetItem(s, ctx))}</ul>` : html`<p class="empty">Snippets will be added here.</p>`}
-    </section>
+    ${notes.length
+      ? html`<nav class="note-index" aria-label="Notes on this page"><ul>${notes.map((n) => html`<li><a href="#${n.slug}">${n.title}</a></li>`)}</ul></nav>
+      ${allTags.length
+        ? html`<div class="filters" data-needs-js hidden data-tag-filter>
+            <button type="button" class="chip is-on" data-tag="" aria-pressed="true">All topics</button>
+            ${allTags.map((t) => html`<button type="button" class="chip" data-tag="${t}" aria-pressed="false">${t}</button>`)}
+          </div>`
+        : ''}
+      <p class="muted">Each demo runs in an isolated sandbox. The code shown is exactly the code that runs, wrapped in a tiny reset (box-sizing, zero margin, base font and colours).</p>
+      <ul class="note-list">${notes.map((n) => note(n, ctx))}</ul>`
+      : html`<p class="empty">UI notes will be added here soon.</p>`}
   </div>`;
 
+  const ld = [
+    breadcrumbLd(ctx, [['Home', '/'], ['Explore', '/explore/']]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'UI code notes',
+      itemListElement: notes.map((n, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'SoftwareSourceCode',
+          name: n.title,
+          description: n.summary,
+          url: `${site.siteUrl}/explore/#${n.slug}`,
+          programmingLanguage: LANGS.filter(([k]) => n[k]).map(([, label]) => label),
+          keywords: asArray(n.tags).join(', '),
+          author: { '@type': 'Person', name: site.name },
+        },
+      })),
+    },
+  ];
+
   return layout(ctx, {
-    title: 'Explore',
-    description: `Experiments, developer resources and a code snippet lab from ${site.name}.`,
+    title: 'UI code notes',
+    description: `UI code notes by ${site.name}: a scroll-snap carousel, hero animation, scroll-drawn SVG road and other CSS and JavaScript patterns, each with a live demo beside the code.`,
     path: '/explore/',
     pageId: 'explore',
     main,
-    ld: [breadcrumbLd(ctx, [['Home', '/'], ['Explore', '/explore/']])],
+    ld,
   });
 }

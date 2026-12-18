@@ -5,26 +5,72 @@
   "role": "Java Full Stack Developer",
   "tagline": "Building things, exploring ideas, and learning along the way.",
   "intro": "I'm a Java full stack developer working with Java, Spring Boot and React JS. This site is my corner of the internet: things I've built, ideas I'm still chewing on, and notes from learning.",
-  "description": "Personal website of Raghulkumar Arumugam, a Java full stack developer. Career roadmap, projects, experiments, writing and unfinished ideas.",
+  "description": "Personal website of Raghulkumar Arumugam, a Java full stack developer. Career roadmap, Android app projects, UI code notes with live demos, writing and unfinished ideas.",
   "githubUser": "hjfs-Raghul",
   "cmsUrl": "https://app.pagescms.org/",
   "portrait": "/assets/images/portrait.png",
-  "portraitAlt": "Placeholder portrait of Raghulkumar Arumugam (to be replaced)",
+  "portraitAlt": "Portrait of Raghulkumar Arumugam",
   "ogImage": "/assets/images/og-default.png",
   "footerNote": "Built by hand, one commit at a time.",
   "email": "",
   "socials": [
-    { "id": "github", "label": "GitHub", "url": "https://github.com/hjfs-Raghul" },
-    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/raghul-kumar-9141b414b" },
-    { "id": "youtube", "label": "YouTube", "url": "" },
-    { "id": "instagram", "label": "Instagram", "url": "" }
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/hjfs-Raghul"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/raghul-kumar-9141b414b"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "url": ""
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": ""
+    }
   ],
   "homeSections": [
-    { "label": "Portfolio", "href": "/portfolio/", "text": "My career as a road: school, college and the work since." },
-    { "label": "Projects", "href": "/projects/", "text": "Apps and web projects I have actually built." },
-    { "label": "Explore", "href": "/explore/", "text": "A lab, a resource shelf and a snippet playground." },
-    { "label": "Writing", "href": "/writing/", "text": "Articles, short notes and quick thoughts." },
-    { "label": "About", "href": "/about/", "text": "The person behind the code." },
-    { "label": "Idea Vault", "href": "/idea-vault/", "text": "Unfinished ideas, kept raw on purpose." }
+    {
+      "label": "Portfolio",
+      "href": "/portfolio/",
+      "text": "My career as a road: school, college and the work since."
+    },
+    {
+      "label": "Projects",
+      "href": "/projects/",
+      "text": "Android apps and other projects I have actually built."
+    },
+    {
+      "label": "Explore",
+      "href": "/explore/",
+      "text": "UI code notes with live demos beside the code."
+    },
+    {
+      "label": "Writing",
+      "href": "/writing/",
+      "text": "Articles, short notes and quick thoughts."
+    },
+    {
+      "label": "About",
+      "href": "/about/",
+      "text": "The person behind the code."
+    },
+    {
+      "label": "Idea Vault",
+      "href": "/idea-vault/",
+      "text": "Unfinished ideas, kept raw on purpose."
+    }
+  ],
+  "githubRepoMatch": [
+    "kappu",
+    "uravu",
+    "kitchenmate",
+    "provincy"
   ]
 }

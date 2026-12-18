@@ -10,8 +10,6 @@ export const ENUMS = {
   writingType: ['article', 'note', 'thought'],
   ideaKind: ['Idea', 'Problem', 'Observation', 'Research', 'Experiment', 'Parked', 'Rejected'],
   ideaStatus: ['Raw', 'Exploring', 'Parked', 'Rejected', 'Became a project'],
-  labCategory: ['Experiments', 'Prototypes', 'AI experiments', 'Technical discoveries', 'Research', 'Learning exercises'],
-  resourceCategory: ['Websites', 'Tools', 'Guides', 'References', 'Learning', 'Reference'],
 };
 
 // Required fields are only enforced for PUBLISHED items; drafts may be incomplete.
@@ -19,9 +17,7 @@ const SCHEMAS = {
   projects: { required: ['title', 'summary', 'category', 'status'], enums: { category: 'projectCategory', status: 'projectStatus' } },
   writing: { required: ['title', 'type', 'date', 'summary'], enums: { type: 'writingType' } },
   ideas: { required: ['title', 'kind', 'date'], enums: { kind: 'ideaKind' } },
-  lab: { required: ['title', 'summary', 'category'], enums: {} },
-  resources: { required: ['title', 'url', 'category'], enums: {} },
-  snippets: { required: ['title', 'language', 'code'], enums: {} },
+  'ui-notes': { required: ['title', 'summary'], enums: {} },
 };
 
 export function loadAll(root, { includeDrafts = false } = {}) {
@@ -84,6 +80,8 @@ export function loadAll(root, { includeDrafts = false } = {}) {
             if (item[f] && !ENUMS[enumKey].includes(item[f])) errors.push(`${rel}: "${f}" must be one of: ${ENUMS[enumKey].join(', ')} (got "${item[f]}")`);
           }
           if (item.date && !parseDate(item.date)) errors.push(`${rel}: "date" is not a valid date`);
+          if (name === 'ui-notes' && !item.html && !item.css && !item.js) errors.push(`${rel}: a UI note needs at least one of html, css or js`);
+          if (item.order !== undefined && item.order !== '' && !Number.isFinite(Number(item.order))) errors.push(`${rel}: "order" must be a number`);
           if (/^TODO\b/i.test(item.body)) errors.push(`${rel}: published item still contains TODO placeholder text`);
         }
         if (!item.published && !includeDrafts) {
@@ -93,6 +91,12 @@ export function loadAll(root, { includeDrafts = false } = {}) {
         items.push(item);
       }
     }
+    // Optional manual order (lower first); items without one keep file-name order after the ordered ones.
+    items.sort((a, b) => {
+      const ao = a.order === undefined || a.order === '' ? 1e9 : Number(a.order);
+      const bo = b.order === undefined || b.order === '' ? 1e9 : Number(b.order);
+      return ao - bo;
+    });
     collections[name] = items;
   }
 
