@@ -32,7 +32,7 @@ export const projectCard = (p, ctx) => html`<article class="card project-card" d
   </div>
 </article>`;
 
-const TYPE_LABEL = { article: 'Article', note: 'Note', thought: 'Quick thought', quote: 'Quote', idea: 'Idea' };
+const TYPE_LABEL = { blog: 'Blog', article: 'Blog', note: 'Note', thought: 'Thought', quote: 'Quote', idea: 'Idea' };
 // Test build: a download link when there is one, otherwise a short status (e.g. "In progress").
 export const apkLink = (p) => p.apkUrl
   ? html`<a class="card-apk" href="${p.apkUrl}" target="_blank" rel="noopener noreferrer">Download test APK<span class="sr-only"> for ${p.title} (zip with a debug build)</span></a>`

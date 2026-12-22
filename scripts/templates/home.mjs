@@ -3,12 +3,12 @@ import { layout, visibleSocials } from './layout.mjs';
 import { projectCard, writingRow } from './components.mjs';
 import { socialIcon, hasIcon } from './icons.mjs';
 import { raw } from '../lib/util.mjs';
-import { byDateDesc } from '../lib/content.mjs';
+import { byDateDesc, hasPage } from '../lib/content.mjs';
 
 export function homePage(ctx) {
   const { site, collections } = ctx;
   const featuredProjects = collections.projects.filter((p) => p.featured).slice(0, 4);
-  const featuredWriting = [...collections.writing].filter((w) => w.featured).sort(byDateDesc).slice(0, 2);
+  const featuredWriting = [...collections.writing].filter((w) => w.featured && hasPage(w.type)).sort(byDateDesc).slice(0, 2);
   const socials = visibleSocials(site);
 
   const main = html`

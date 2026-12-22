@@ -84,7 +84,7 @@ export function layout(ctx, { title, description, path, pageId, main, ld = [], o
 <script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='crazy'?'crazy':'professional'}catch(e){}document.documentElement.classList.add('js')})()</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=${ctx.hash}">
 <script type="module" src="/assets/js/main.js?v=${ctx.hash}"></script>
-<noscript><style>.menu-btn{display:none}.site-nav{display:block!important}[data-needs-js]{display:none!important}</style></noscript>
+<noscript><style>.menu-btn{display:none}.site-nav{display:block!important}[data-needs-js]{display:none!important}.sticky-full[hidden]{display:block!important;font-size:.9rem}</style></noscript>
 ${ldJson}
 </head>
 <body>

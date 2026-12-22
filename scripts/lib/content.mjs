@@ -4,10 +4,13 @@ import path from 'node:path';
 import { parseFrontMatter } from './yaml.mjs';
 import { parseDate, asArray } from './util.mjs';
 
+// Notes and quotes live only in the board's pop-up; blog posts, thoughts and ideas also get their own page.
+export const hasPage = (type) => type !== 'note' && type !== 'quote';
+
 export const ENUMS = {
   projectCategory: ['Android Apps', 'Mobile Apps', 'Web Applications', 'Experiments', 'Prototypes'],
   projectStatus: ['Planned', 'In development', 'Live', 'Maintained', 'Paused', 'Archived'],
-  writingType: ['article', 'note', 'thought', 'quote'],
+  writingType: ['blog', 'note', 'thought', 'quote', 'idea'],
   ideaKind: ['Idea', 'Problem', 'Observation', 'Research', 'Experiment', 'Parked', 'Rejected'],
   ideaStatus: ['Raw', 'Exploring', 'Parked', 'Rejected', 'Became a project'],
 };
@@ -15,8 +18,7 @@ export const ENUMS = {
 // Required fields are only enforced for PUBLISHED items; drafts may be incomplete.
 const SCHEMAS = {
   projects: { required: ['title', 'summary', 'category', 'status'], enums: { category: 'projectCategory', status: 'projectStatus' } },
-  writing: { required: ['title', 'type', 'date', 'summary'], enums: { type: 'writingType' } },
-  ideas: { required: ['title', 'kind', 'date'], enums: { kind: 'ideaKind' } },
+  writing: { required: ['title', 'type', 'date'], enums: { type: 'writingType' } },
   'ui-notes': { required: ['title', 'summary'], enums: {} },
 };
 
@@ -71,11 +73,17 @@ export function loadAll(root, { includeDrafts = false } = {}) {
         const slug = file.replace(/\.md$/, '');
         const item = { ...parsed.data, body: parsed.body.trim(), slug, _file: rel };
         item.published = item.published === true; // strict: anything else is a draft
+        if (name === 'writing' && item.type === 'article') item.type = 'blog'; // older name
         if (slugs.has(slug)) errors.push(`${rel}: duplicate slug`);
         slugs.add(slug);
 
         if (item.published) {
-          for (const f of schema.required) if (!(name === 'writing' && item.type === 'quote' && f === 'summary') && (item[f] === undefined || item[f] === '')) errors.push(`${rel}: missing required field "${f}"`);
+          for (const f of schema.required) if (item[f] === undefined || item[f] === '') errors.push(`${rel}: missing required field "${f}"`);
+          if (name === 'writing') {
+            // Blog, thought and idea need a description; note and quote need their content.
+            if (hasPage(item.type) && !item.summary) errors.push(`${rel}: missing required field "summary" (Description)`);
+            if (!hasPage(item.type) && !item.body) errors.push(`${rel}: a ${item.type} needs its content (the Body field)`);
+          }
           for (const [f, enumKey] of Object.entries(schema.enums)) {
             if (item[f] && !ENUMS[enumKey].includes(item[f])) errors.push(`${rel}: "${f}" must be one of: ${ENUMS[enumKey].join(', ')} (got "${item[f]}")`);
           }

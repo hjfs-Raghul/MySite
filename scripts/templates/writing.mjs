@@ -2,44 +2,52 @@ import { html, raw, asArray, formatDate, isoDate, readingMinutes } from '../lib/
 import { renderMarkdown } from '../lib/markdown.mjs';
 import { layout } from './layout.mjs';
 import { pageHead, tagList, draftBadge, writingRow, typeLabel, breadcrumbLd } from './components.mjs';
-import { byDateDesc } from '../lib/content.mjs';
+import { byDateDesc, hasPage } from '../lib/content.mjs';
 
 const CATS = [
-  ['article', 'Articles'],
-  ['note', 'Notes'],
-  ['thought', 'Quick thoughts'],
   ['quote', 'Quotes'],
+  ['blog', 'Blogs'],
+  ['note', 'Notes'],
+  ['thought', 'Thoughts'],
   ['idea', 'Ideas'],
 ];
-const TILTS = [-2.2, 1.6, -1, 2.4, -1.8, 0.9, -2.6, 1.3];
-const DX = [0, 14, -10, 18, -14, 8, -6, 16];
-const DY = [0, 26, 8, -6, 30, 12, 22, -10];
+const TILTS = [-2.4, 1.8, -1.2, 2.6, -2, 1, -2.8, 1.4];
+const DX = [0, 10, -8, 14, -10, 6, -4, 12];
+const DY = [0, 22, 6, -4, 26, 10, 18, -8];
 const WAVE = [6, 7.5, 5.5, 8, 6.5, 7, 5, 8.5];
 
-// Everything that can be pinned on the board: writing items plus ideas (the former Idea Vault).
+// Plain text from Markdown, for the small face of a sticky note.
+const plain = (md = '') => String(md)
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+  .replace(/^\s*[-+*]\s+/gm, '')
+  .replace(/[*_`#>]/g, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+// Everything pinned on the board: one collection, five categories (type).
 export function boardItems(ctx) {
-  const w = ctx.collections.writing.map((x) => ({ ...x, cat: x.type, href: `/writing/${x.slug}/` }));
-  const i = ctx.collections.ideas.map((x) => ({ ...x, cat: 'idea', href: `/writing/ideas/${x.slug}/` }));
-  return [...w, ...i].sort(byDateDesc);
+  return ctx.collections.writing.map((x) => ({ ...x, cat: x.type, href: hasPage(x.type) ? `/writing/${x.slug}/` : '' })).sort(byDateDesc);
 }
 
 function sticky(it, n, ctx) {
-  const tilt = TILTS[n % TILTS.length];
-  const quote = it.cat === 'quote';
+  const { site } = ctx;
   const label = typeLabel(it.cat);
-  const full = it.cat === 'article'
-    ? html`<p class="lede">${it.summary}</p>`
-    : html`${quote && it.author ? html`<p class="q-by">— ${it.author}</p>` : ''}<div class="prose">${raw(renderMarkdown(it.body || ''))}</div>`;
-  return html`<li class="sticky cat-${it.cat}" data-cat="${it.cat}" style="--tilt:${tilt}deg;--dx:${DX[n % DX.length]}px;--dy:${DY[n % DY.length]}px;--w:${WAVE[n % WAVE.length]}s;--d:-${(n * 1.3).toFixed(1)}s">
+  const page = hasPage(it.cat);
+  // Face text: description for blog / thought / idea, content for note / quote.
+  const face = page ? it.summary : plain(it.body);
+  const author = it.author || (it.cat === 'quote' ? '' : site.name);
+  const full = html`${page ? html`<p class="lede">${it.summary}</p>` : html`<div class="prose">${raw(renderMarkdown(it.body || ''))}</div>`}${author ? html`<p class="q-by">— ${author}</p>` : ''}`;
+  const attrs = html`class="sticky-link" data-open="${it.slug}" data-title="${it.title}" data-label="${label}" data-date="${it.date ? formatDate(it.date) : ''}" data-href="${it.href}"`;
+  const inner = html`<span class="s-cat">${label} ${draftBadge(it, ctx)}</span>
+      <span class="s-title">${it.title}</span>
+      ${face ? html`<span class="s-sum">${face}</span>` : ''}
+      ${author ? html`<span class="s-by">— ${author}</span>` : ''}`;
+  return html`<li class="sticky cat-${it.cat}" data-cat="${it.cat}" style="--tilt:${TILTS[n % TILTS.length]}deg;--dx:${DX[n % DX.length]}px;--dy:${DY[n % DY.length]}px;--w:${WAVE[n % WAVE.length]}s;--d:-${(n * 1.3).toFixed(1)}s;--z:${(n * 7) % 5}">
     <span class="pin" aria-hidden="true"></span>
-    <a class="sticky-link" href="${it.href}" data-open="${it.slug}" data-title="${it.title}" data-label="${label}" data-date="${it.date ? formatDate(it.date) : ''}">
-      <span class="s-cat">${label}${it.cat === 'idea' && it.status ? html` · ${it.status}` : ''} ${draftBadge(it, ctx)}</span>
-      ${quote
-        ? html`<span class="s-quote">“${it.title}”</span>${it.author ? html`<span class="s-by">— ${it.author}</span>` : ''}`
-        : html`<span class="s-title">${it.title}</span>${it.summary ? html`<span class="s-sum">${it.summary}</span>` : ''}`}
-      ${!quote && it.date ? html`<span class="s-date"><time datetime="${isoDate(it.date)}">${formatDate(it.date)}</time></span>` : ''}
-    </a>
-    <template data-body>${full}</template>
+    ${page ? html`<a ${attrs} href="${it.href}">${inner}</a>` : html`<button type="button" ${attrs}>${inner}</button>`}
+    <div class="sticky-full" hidden>${full}</div>
   </li>`;
 }
 
@@ -49,7 +57,7 @@ export function writingIndex(ctx) {
   const present = CATS.filter(([k]) => items.some((i) => i.cat === k));
 
   const main = html`
-  ${pageHead({ eyebrow: 'Writing', title: 'The sticky note board', lede: 'Articles, notes, quick thoughts, quotes and half-baked ideas, pinned up by colour. Click a note to open it.' })}
+  ${pageHead({ eyebrow: 'Writing', title: 'The sticky note board', lede: 'Quotes, blogs, notes, thoughts and ideas, stuck on the wall by colour. Click a note to read it.' })}
   <div class="wrap">
     <div class="legend" role="group" aria-label="Filter by category" data-needs-js hidden data-legend>
       <button type="button" class="chip is-on" data-cat="" aria-pressed="true">All</button>
@@ -69,7 +77,7 @@ export function writingIndex(ctx) {
 
   return layout(ctx, {
     title: 'Writing',
-    description: `Articles, notes, quick thoughts, quotes and unfinished ideas by ${site.name}, pinned up like sticky notes.`,
+    description: `Quotes, blogs, notes, thoughts and ideas by ${site.name}, stuck on a wall like sticky notes.`,
     path: '/writing/',
     pageId: 'writing',
     main,
@@ -80,7 +88,7 @@ export function writingIndex(ctx) {
         '@type': 'CollectionPage',
         name: 'Writing',
         url: `${site.siteUrl}/writing/`,
-        mainEntity: { '@type': 'ItemList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.siteUrl}${it.href}`, name: it.title })) },
+        mainEntity: { '@type': 'ItemList', itemListElement: items.filter((it) => it.href).map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.siteUrl}${it.href}`, name: it.title })) },
       },
     ],
   });
@@ -89,8 +97,8 @@ export function writingIndex(ctx) {
 function related(ctx, w) {
   const tags = new Set(asArray(w.tags).map((t) => String(t).toLowerCase()));
   return ctx.collections.writing
-    .filter((o) => o.slug !== w.slug)
-    .map((o) => ({ o, score: asArray(o.tags).filter((t) => tags.has(String(t).toLowerCase())).length + (o.category && o.category === w.category ? 1 : 0) }))
+    .filter((o) => o.slug !== w.slug && hasPage(o.type))
+    .map((o) => ({ o, score: asArray(o.tags).filter((t) => tags.has(String(t).toLowerCase())).length }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || byDateDesc(a.o, b.o))
     .slice(0, 3)
@@ -109,7 +117,7 @@ export function writingPage(ctx, w) {
       <h1>${w.title}</h1>
       ${w.summary ? html`<p class="lede">${w.summary}</p>` : ''}
       ${w.type === 'quote' && w.author ? html`<p class="lede">— ${w.author}</p>` : ''}
-      <p class="byline"><time datetime="${isoDate(w.date)}">${formatDate(w.date)}</time> · ${readingMinutes(w.body)} min read${w.category ? html` · ${w.category}` : ''}</p>
+      <p class="byline"><time datetime="${isoDate(w.date)}">${formatDate(w.date)}</time> · ${readingMinutes(w.body)} min read${w.author ? html` · ${w.author}` : ''}</p>
     </header>
     <div class="wrap narrow">
       ${w.cover ? html`<img class="case-cover" src="${w.cover}" alt="${w.coverAlt || ''}" width="1280" height="800" decoding="async">` : ''}

@@ -1,11 +1,11 @@
 ---
+type: idea
 title: Example idea
-kind: Idea
-status: Raw
 tags: ''
 date: 2026-12-15
 summary: A template for an idea note. Delete or edit.
 published: false
+author: ""
 ---
 ## The problem
 

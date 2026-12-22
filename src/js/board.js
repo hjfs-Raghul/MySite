@@ -25,19 +25,25 @@ export function initBoard() {
   if (!dlg || typeof dlg.showModal !== 'function') return;
   const $ = (s) => dlg.querySelector(s);
   let lastFocus = null;
+  let viaKeyboard = false;
 
   function open(link, push) {
     const li = link.closest('.sticky');
-    lastFocus = link;
+    lastFocus = viaKeyboard ? link : null;
     dlg.className = `note-dialog ${[...li.classList].find((c) => c.startsWith('cat-')) || ''}`;
     $('[data-nd-label]').textContent = link.dataset.label;
     $('[data-nd-date]').textContent = link.dataset.date ? `· ${link.dataset.date}` : '';
     $('[data-nd-title]').textContent = link.dataset.title;
     const body = $('[data-nd-body]');
-    body.replaceChildren(li.querySelector('template[data-body]').content.cloneNode(true));
+    body.replaceChildren(...li.querySelector('.sticky-full').cloneNode(true).childNodes);
+    // Notes and quotes live only in this pop-up; blog posts, thoughts and ideas also have a page.
     const a = $('[data-nd-link]');
-    a.href = link.getAttribute('href');
-    a.textContent = li.dataset.cat === 'article' ? 'Read the full article' : 'Open full page';
+    const href = link.dataset.href;
+    a.hidden = !href;
+    if (href) {
+      a.href = href;
+      a.textContent = li.dataset.cat === 'blog' ? 'Read the full post' : 'Open full page';
+    }
     if (!dlg.open) dlg.showModal();
     if (push) history.replaceState(null, '', `#${link.dataset.open}`);
   }
@@ -46,6 +52,7 @@ export function initBoard() {
     const link = e.target.closest('.sticky-link');
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
+    viaKeyboard = e.detail === 0; // Enter / Space on the keyboard, not a mouse or touch click
     open(link, true);
   });
   dlg.addEventListener('click', (e) => {

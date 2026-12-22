@@ -1,7 +1,6 @@
 ---
 title: How this site is built
 type: note
-category: Site
 tags:
   - meta
   - github-pages

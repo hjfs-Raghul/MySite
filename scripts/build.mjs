@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { loadAll } from './lib/content.mjs';
+import { loadAll, hasPage } from './lib/content.mjs';
 import { esc, isoDate } from './lib/util.mjs';
 import { layout } from './templates/layout.mjs';
 import { homePage } from './templates/home.mjs';
@@ -16,7 +16,7 @@ import { notFoundPage } from './templates/notfound.mjs';
 import { projectsIndex, projectPage } from './templates/projects.mjs';
 import { exploreIndex } from './templates/explore.mjs';
 import { writingIndex, writingPage } from './templates/writing.mjs';
-import { redirectPage, ideaPage } from './templates/ideas.mjs';
+import { redirectPage } from './templates/ideas.mjs';
 import { validateOutput } from './validate.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -79,13 +79,11 @@ write('/projects/', projectsIndex(ctx));
 collections.projects.forEach((p) => write(`/projects/${p.slug}/`, projectPage(ctx, p)));
 write('/explore/', exploreIndex(ctx));
 write('/writing/', writingIndex(ctx));
-collections.writing.forEach((w) => write(`/writing/${w.slug}/`, writingPage(ctx, w)));
+collections.writing.filter((w) => hasPage(w.type)).forEach((w) => write(`/writing/${w.slug}/`, writingPage(ctx, w)));
 const aboutHtml = aboutPage(ctx);
 if (aboutHtml) write('/about/', aboutHtml);
-collections.ideas.forEach((i) => write(`/writing/ideas/${i.slug}/`, ideaPage(ctx, i)));
 // Old Idea Vault URLs redirect into Writing (not listed in the sitemap).
 write('/idea-vault/', redirectPage(site, '/writing/'), { sitemap: false });
-collections.ideas.forEach((i) => write(`/idea-vault/${i.slug}/`, redirectPage(site, `/writing/ideas/${i.slug}/`), { sitemap: false }));
 write('/404.html', notFoundPage(ctx), { sitemap: false });
 
 // ---- sitemap + robots (never list previews) ----

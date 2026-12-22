@@ -38,7 +38,7 @@
 [data-theme="crazy"] .hero-portrait img:hover{transform:rotate(0) translate(-3px,-3px);box-shadow:14px 14px 0 var(--accent)}
 @media (min-width:760px){[data-theme="crazy"] .hero-portrait img{width:100%;height:100%;max-height:none;aspect-ratio:auto;min-height:26rem;object-fit:cover}}
 @media (min-width:760px){
-  [data-theme="crazy"] .hero{grid-template-columns:1fr 1.6fr}
+  [data-theme="crazy"] .hero{grid-template-columns:minmax(280px,.95fr) minmax(0,1.6fr)}
   [data-theme="crazy"] .hero-copy{margin-left:-2rem;position:relative;z-index:1}
 }
 [data-theme="crazy"] .h1-line:nth-child(2){margin-left:clamp(.5rem,4vw,3rem);-webkit-text-stroke:2px var(--ink);color:transparent;transition:color .3s}
@@ -143,14 +143,14 @@ html[data-theme="crazy"]{overflow-x:clip}
 [data-theme="crazy"] .lesson-num{background:var(--ink);color:var(--sand);padding:.1rem .5rem}
 [data-theme="crazy"] .demo-col{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:0}
 
-/* Writing wall in the crazy theme: pegboard, harder shadows, wilder tilt */
-[data-theme="crazy"] .sticky-board{border:4px solid var(--ink);border-radius:0;box-shadow:10px 10px 0 var(--ink);
-  background:radial-gradient(var(--ink) 1.6px,transparent 2px) 0 0/22px 22px,#F5F0E5}
-[data-theme="crazy"] .sticky{rotate:calc(var(--tilt,0deg) * 1.8);filter:none}
-[data-theme="crazy"] .sticky-link{clip-path:none;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
-[data-theme="crazy"] .sticky-link::after{display:none}
-[data-theme="crazy"] .sticky:hover .sticky-link{box-shadow:10px 10px 0 var(--accent)}
-[data-theme="crazy"] .pin{border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+/* Writing wall in the crazy theme: same plain wall, but notes are clumsy, bigger tilt, overlapping each other */
+[data-theme="crazy"] .sticky-link{padding-inline:1.4rem}
+[data-theme="crazy"] .sticky-board{gap:.4rem;padding:clamp(2.6rem,5vw,4rem) clamp(1.4rem,4vw,3.4rem) clamp(3.5rem,6vw,5.5rem)}
+[data-theme="crazy"] .sticky{margin:-.5rem -.3rem;rotate:calc(var(--tilt,0deg) * 2.4);z-index:var(--z,0)}
+[data-theme="crazy"] .sticky:nth-child(3n){scale:1.08}
+[data-theme="crazy"] .sticky:nth-child(4n+1){scale:.94}
+[data-theme="crazy"] .sticky:hover,[data-theme="crazy"] .sticky:focus-within{scale:1.1;z-index:9;rotate:0deg}
+[data-theme="crazy"] .pin{box-shadow:2px 4px 4px rgba(0,0,0,.45)}
 [data-theme="crazy"] .note-dialog{border:3px solid var(--ink);border-radius:0;box-shadow:12px 12px 0 var(--ink)}
 [data-theme="crazy"] .legend .chip{border:2px solid var(--ink);border-radius:0}
 

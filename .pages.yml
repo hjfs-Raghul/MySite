@@ -109,38 +109,22 @@ content:
       - { name: body, label: Overview, type: rich-text }
       - { name: published, label: Published (off = draft), type: boolean, default: false }
   - name: writing
-    label: Writing
+    label: Writing (quotes, blogs, notes, thoughts, ideas)
     type: collection
     path: content/writing
     format: yaml-frontmatter
-    view: { fields: [title, type, date, published], primary: title, sort: [date], default: { sort: date, order: desc } }
+    view: { fields: [title, type, author, date, published], primary: title, sort: [date], default: { sort: date, order: desc } }
     fields:
+      - { name: type, label: Category, type: select, options: { values: [quote, blog, note, thought, idea] }, required: true, description: "Quote = green, Blog = yellow, Note = blue, Thought = pink, Idea = orange" }
       - { name: title, label: Title, type: string, required: true }
-      - { name: type, label: Type, type: select, options: { values: [article, note, thought, quote] }, required: true }
-      - { name: category, label: Category, type: string }
-      - { name: tags, label: Tags, type: string, list: true }
-      - { name: date, label: Publication date, type: date, required: true }
-      - { name: summary, label: Summary, type: text, required: true }
-      - { name: author, label: Quote author (for quotes only), type: string }
-      - { name: cover, label: Cover image, type: image }
-      - { name: coverAlt, label: Cover alt text, type: string }
-      - { name: featured, label: Featured, type: boolean }
-      - { name: body, label: Body, type: rich-text }
-      - { name: published, label: Published (off = draft), type: boolean, default: false }
-  - name: ideas
-    label: Writing - Ideas
-    type: collection
-    path: content/ideas
-    format: yaml-frontmatter
-    view: { fields: [title, kind, status, published], primary: title }
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: kind, label: Kind, type: select, options: { values: [Idea, Problem, Observation, Research, Experiment, Parked, Rejected] } }
-      - { name: status, label: Status, type: select, options: { values: [Raw, Exploring, Parked, Rejected, Became a project] } }
+      - { name: summary, label: Description (for Blog, Thought and Idea), type: text }
+      - { name: body, label: Content (for Note and Quote; the full text for a Blog), type: rich-text }
+      - { name: author, label: Author (a quote's author; blank = your name on other notes), type: string }
       - { name: date, label: Date, type: date, required: true }
       - { name: tags, label: Tags, type: string, list: true }
-      - { name: summary, label: Summary, type: text }
-      - { name: body, label: Notes, type: rich-text }
+      - { name: cover, label: Cover image (Blog), type: image }
+      - { name: coverAlt, label: Cover alt text, type: string }
+      - { name: featured, label: Show on the home page (Blog, Thought, Idea), type: boolean }
       - { name: published, label: Published (off = draft), type: boolean, default: false }
   - name: ui-notes
     label: Explore - UI lessons
