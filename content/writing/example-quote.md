@@ -1,12 +1,9 @@
 ---
-title: Replace this with a quote you like
+title: Life Lessons
 type: quote
-author: Author name
-category: Template
-tags: ''
 date: 2026-12-15
-summary: ''
-cover: ''
+summary: You cannot miss what you have never seen
+author: "@nobodynoticed_"
 featured: false
 published: false
 ---
