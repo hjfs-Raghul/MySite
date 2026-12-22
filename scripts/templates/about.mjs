@@ -16,19 +16,15 @@ export function aboutPage(ctx) {
   const { site, about } = ctx;
   if (!about) return null;
   const main = html`
-  ${pageHead({ eyebrow: 'About', title: 'The person behind the code' })}
+  ${pageHead({ eyebrow: 'About', title: about.headline || 'The person behind the code' })}
   <div class="wrap prose">
     ${about.intro ? html`<p class="lede">${about.intro}</p>` : placeholder(ctx, 'Add an introduction.')}
-    ${SECTIONS.map(([key, label]) =>
-      about[key]
-        ? html`<section><h2>${label}</h2>${raw(renderMarkdown(String(about[key])))}</section>`
-        : placeholder(ctx, `Add "${label}" in the CMS.`),
-    )}
+    ${SECTIONS.map(([key, label]) => (about[key] ? html`<section><h2>${label}</h2>${raw(renderMarkdown(String(about[key])))}</section>` : ''))}
     ${about.body ? raw(renderMarkdown(about.body)) : ''}
   </div>`;
   return layout(ctx, {
     title: 'About',
-    description: `About ${site.name}: background, current focus and interests.`,
+    description: `About ${site.name}: a curious software developer working with Java, Spring Boot and React, who likes building things and learning by doing.`,
     path: '/about/',
     pageId: 'about',
     main,

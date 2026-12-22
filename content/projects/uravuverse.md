@@ -43,6 +43,7 @@ challenges: |-
   Another quirk was installing updates. Each build used a random debug key, so a new install could not replace the old one. A fixed key and a build number shown in Settings solved this.
 lessons: |-
   Store only facts (people, parent links, marriages) and work out everything else each time. That kept siblings, half relatives and relationship names from ever going out of date. Also, always confirm which build is installed on the phone before judging whether a fix worked.
+apkUrl: https://github.com/hjfs-Raghul/Uravu-Verse/actions/runs/44860299159/artifacts/14689677253
 ---
 Uravu Verse keeps a family tree entirely on your phone and tells you how any two people in it are related. The name of the relationship appears in Tamil, Malayalam and English, for example what to call your mother's brother's son.
 

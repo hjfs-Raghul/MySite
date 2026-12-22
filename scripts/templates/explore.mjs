@@ -60,7 +60,6 @@ function note(n, ctx, i, all) {
       <summary>View details</summary>
       <div class="note-text prose">${raw(renderMarkdown(n.body))}</div>
     </details>` : ''}
-    ${next ? html`<p class="next-lesson"><a href="#${next.slug}">Next lesson: ${next.title} <span aria-hidden="true">→</span></a></p>` : ''}
   </li>`;
 }
 

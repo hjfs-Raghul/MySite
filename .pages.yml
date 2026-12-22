@@ -66,9 +66,11 @@ content:
     path: content/about.md
     format: yaml-frontmatter
     fields:
+      - { name: headline, label: Page headline, type: string }
       - { name: title, label: Title, type: string }
       - { name: intro, label: Introduction, type: text }
-      - { name: background, label: Professional background, type: rich-text }
+      - { name: body, label: Main text (paragraphs under the introduction), type: rich-text }
+      - { name: background, label: Professional background (optional section), type: rich-text }
       - { name: current_focus, label: Current focus, type: rich-text }
       - { name: tech_interests, label: Technical interests, type: rich-text }
       - { name: learning_interests, label: Learning interests, type: rich-text }
@@ -96,6 +98,8 @@ content:
       - { name: tech, label: Technology stack, type: string, list: true }
       - { name: repo, label: GitHub repository URL, type: string }
       - { name: demo, label: Live demo URL, type: string }
+      - { name: apkUrl, label: Test APK download link (zip with debug APK; later the Play Store link), type: string }
+      - { name: apkNote, label: Text shown when there is no APK link (e.g. In progress), type: string }
       - { name: problem, label: Problem or motivation, type: text }
       - { name: audience, label: Target users, type: text }
       - { name: features, label: Features, type: string, list: true }

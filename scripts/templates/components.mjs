@@ -25,11 +25,19 @@ export const projectCard = (p, ctx) => html`<article class="card project-card" d
     <h3><a href="/projects/${p.slug}/">${p.title}</a></h3>
     <p>${p.summary}</p>
     ${tagList(asArray(p.tech).slice(0, 4))}
-    <a class="card-more" href="/projects/${p.slug}/">View details<span class="sr-only"> of ${p.title}</span> →</a>
+    <div class="card-actions">
+      <a class="card-more" href="/projects/${p.slug}/">View details<span class="sr-only"> of ${p.title}</span> →</a>
+      ${apkLink(p)}
+    </div>
   </div>
 </article>`;
 
 const TYPE_LABEL = { article: 'Article', note: 'Note', thought: 'Quick thought', quote: 'Quote', idea: 'Idea' };
+// Test build: a download link when there is one, otherwise a short status (e.g. "In progress").
+export const apkLink = (p) => p.apkUrl
+  ? html`<a class="card-apk" href="${p.apkUrl}" target="_blank" rel="noopener noreferrer">Download test APK<span class="sr-only"> for ${p.title} (zip with a debug build)</span></a>`
+  : (p.apkNote ? html`<span class="card-apk is-pending">${p.apkNote}</span>` : '');
+
 export const typeLabel = (t) => TYPE_LABEL[t] || t;
 
 export const writingRow = (w, ctx) => html`<li class="feed-item" data-type="${w.type}">

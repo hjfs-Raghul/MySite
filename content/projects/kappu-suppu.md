@@ -38,6 +38,7 @@ challenges: |-
   The pencil sound also kept playing when the board was off screen, so audio now plays only while the board is visible and actively drawing.
 lessons: |-
   Keeping the rules separate from the Android screens made them quick to test without a device. Real phone testing still found things the original brief had not thought of, such as how clearly a turn is shown and how shots should look.
+apkNote: 'Test APK soon'
 ---
 Kappu Suppu is an Android game for two people sharing one phone. Each player controls five characters on a notebook-style grid. Everything is drawn with pencil strokes, as if on paper.
 

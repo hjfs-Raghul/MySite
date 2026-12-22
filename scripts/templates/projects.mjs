@@ -74,6 +74,7 @@ export function projectPage(ctx, p) {
         <li><span>Status</span> ${p.status}</li>
         ${p.date ? html`<li><span>Started</span> <time datetime="${isoDate(p.date)}">${formatDate(p.date)}</time></li>` : ''}
         ${p.repo ? html`<li><a href="${p.repo}" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>` : ''}
+        ${p.apkUrl ? html`<li><a href="${p.apkUrl}" target="_blank" rel="noopener noreferrer">Download test APK (zip)</a></li>` : (p.apkNote ? html`<li>Test APK: ${p.apkNote}</li>` : '')}
         ${p.demo ? html`<li><a href="${p.demo}" target="_blank" rel="noopener noreferrer">Live demo</a></li>` : ''}
       </ul>
     </div>

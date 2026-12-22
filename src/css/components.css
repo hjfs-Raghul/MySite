@@ -36,8 +36,8 @@
 @media (min-width:760px){.hero{grid-template-columns:1fr 1.6fr;gap:clamp(2rem,5vw,4rem)}.hero-portrait img{width:100%;max-width:none;aspect-ratio:8/13;max-height:80vh;margin-inline:0}}
 .home-sections{padding-block:2rem}
 .section-grid{list-style:none;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
-.section-tile{display:flex;flex-direction:column;gap:.4rem;height:100%;padding:1.2rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;transition:transform .2s,border-color .2s}
-.section-tile:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--text)}
+.section-tile{display:flex;flex-direction:column;gap:.4rem;height:100%;padding:1.2rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .2s}
+.section-tile:hover{transform:translateY(-4px);border-color:var(--accent);color:var(--text);box-shadow:0 12px 28px -14px rgba(51,58,50,.35)}
 .section-tile strong{font:600 var(--step-1) var(--font-display)}
 .section-tile span:last-child{color:var(--muted);font-size:var(--step--1)}
 .tile-num{font:500 var(--step--1) var(--font-mono);color:var(--accent)}
@@ -141,3 +141,14 @@ section.wrap{padding-block:2rem}
 .icon-link .icon{display:block}
 .hero-links{gap:.6rem!important}
 .social-links .icon-link{width:40px;height:40px;min-height:40px!important}
+
+/* Card actions: View details + test APK side by side (above the card's stretched link) */
+.card-actions{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;margin-top:.7rem}
+.card-actions .card-more{margin-top:0}
+.card-apk{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-weight:600;font-size:var(--step--1);color:var(--text);text-decoration:none;border-bottom:2px solid var(--accent)}
+.card-apk:hover{color:var(--accent)}
+.card-apk.is-pending{border-bottom-color:transparent;color:var(--muted);font-weight:600}
+.card-apk.is-pending::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#E0A458;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.card-apk.is-pending::before{animation:none}}
+.apk-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:999px;background:var(--ink);color:var(--sand);font-weight:600;text-decoration:none}

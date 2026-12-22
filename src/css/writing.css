@@ -1,23 +1,34 @@
-/* ===== Writing: the sticky note board ===== */
-.sticky-board{--cork:#cdb48a;list-style:none;margin:1rem 0 3rem;padding:clamp(1.2rem,3vw,2.4rem);border-radius:14px;border:10px solid #8a6f4d;
-  background:radial-gradient(rgba(90,66,30,.22) 1px,transparent 1.5px) 0 0/14px 14px,var(--cork);
-  box-shadow:inset 0 2px 10px rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5);
-  display:grid;gap:clamp(1.6rem,3vw,2.4rem) clamp(1.2rem,2.5vw,2rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));align-items:start}
+/* ===== Writing: paper notes stuck on a wall ===== */
+.sticky-board{list-style:none;margin:1rem 0 3rem;padding:clamp(2rem,4vw,3.2rem) clamp(1rem,4vw,3rem) clamp(3rem,6vw,5rem);border-radius:6px;
+  background:radial-gradient(ellipse at 25% 0%,rgba(255,255,255,.55),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(90,70,40,.025) 0 2px,transparent 2px 6px),#E6DFD1;
+  box-shadow:inset 0 0 90px rgba(90,70,40,.22);
+  display:grid;gap:clamp(2rem,4vw,3rem) clamp(1.2rem,2.5vw,2rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));align-items:start}
 .sticky[hidden]{display:none}
-.cat-article{--paper:#FFE27A;--pin:#C2412D}
-.cat-note{--paper:#BFE0F5;--pin:#2D6AC2}
-.cat-thought{--paper:#FFC4D6;--pin:#7B3FC2}
-.cat-quote{--paper:#C9EBB5;--pin:#C2412D}
-.cat-idea{--paper:#E3D0FF;--pin:#E08A1E}
-.sticky{position:relative;transform:rotate(var(--tilt,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-.sticky:hover,.sticky:focus-within{transform:rotate(0) translateY(-6px) scale(1.03);z-index:2}
-.sticky-link{display:flex;flex-direction:column;gap:.5rem;min-height:11rem;padding:1.7rem 1.1rem 1.1rem;color:#2b2b24;text-decoration:none;
-  background:linear-gradient(165deg,rgba(255,255,255,.35),transparent 45%),var(--paper);
-  box-shadow:0 1px 1px rgba(0,0,0,.12),0 12px 16px -10px rgba(0,0,0,.45);
-  border-radius:3px 3px 3px 22px/3px 3px 3px 10px}
-.sticky:hover .sticky-link{box-shadow:0 1px 1px rgba(0,0,0,.12),0 22px 26px -12px rgba(0,0,0,.5)}
+.cat-article{--paper:#FFE27A;--fold:#E8C84F;--pin:#C2412D}
+.cat-note{--paper:#BFE0F5;--fold:#9CC6E3;--pin:#2D6AC2}
+.cat-thought{--paper:#FFC4D6;--fold:#EBA2BA;--pin:#7B3FC2}
+.cat-quote{--paper:#C9EBB5;--fold:#A9D493;--pin:#C2412D}
+.cat-idea{--paper:#E3D0FF;--fold:#C7ADF0;--pin:#E08A1E}
+
+/* The note hangs from its top-left pin, so it swings from that corner like paper in a breeze. */
+.sticky{position:relative;rotate:var(--tilt,0deg);transform-origin:20px 6px;filter:drop-shadow(0 10px 7px rgba(60,40,10,.3));
+  animation:breeze var(--w,6s) ease-in-out var(--d,0s) infinite}
+@media (min-width:700px){.sticky{translate:var(--dx,0) var(--dy,0)}}
+@keyframes breeze{0%,100%{transform:rotate(-.7deg) skewX(.5deg)}50%{transform:rotate(.8deg) skewX(-.6deg)}}
+.sticky:hover,.sticky:focus-within{animation-duration:1.8s;scale:1.05;z-index:2;filter:drop-shadow(0 18px 12px rgba(60,40,10,.35))}
+.sticky{transition:scale .25s cubic-bezier(.2,.8,.2,1),filter .25s}
+.sticky-link{position:relative;display:flex;flex-direction:column;gap:.5rem;min-height:11rem;padding:1.9rem 1.1rem 1.4rem;color:#2b2b24;text-decoration:none;
+  background:linear-gradient(172deg,rgba(255,255,255,.4),transparent 40%,rgba(0,0,0,.05)),var(--paper);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%);
+  transform-origin:20px 0;animation:flutter calc(var(--w,6s) * .7) ease-in-out var(--d,0s) infinite}
+@keyframes flutter{0%,100%{transform:perspective(700px) rotateX(1.6deg) rotateY(-1.8deg)}50%{transform:perspective(700px) rotateX(-1.2deg) rotateY(2deg)}}
+.sticky-link::after{content:"";position:absolute;right:0;bottom:0;width:28px;height:28px;clip-path:polygon(100% 0,0 100%,0 0);
+  background:linear-gradient(135deg,rgba(255,255,255,.55),var(--fold) 70%)}
+.sticky:nth-child(3n+1) .sticky-link{min-height:13rem}
+.sticky:nth-child(4n+3) .sticky-link{min-height:9.5rem}
 .sticky-link:focus-visible{outline:3px solid #333A32;outline-offset:4px}
-.pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 40%),var(--pin);box-shadow:0 4px 5px rgba(0,0,0,.4)}
+.pin{position:absolute;top:-6px;left:14px;width:18px;height:18px;border-radius:50%;z-index:1;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.65),transparent 40%),var(--pin);box-shadow:0 4px 5px rgba(0,0,0,.4)}
 .s-cat{font:700 .7rem var(--font-body);text-transform:uppercase;letter-spacing:.1em;opacity:.75}
 .s-title{font:700 1.2rem/1.25 var(--font-display)}
 .s-sum{font-size:.92rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -43,4 +54,4 @@
 .nd-body .prose{font-size:1rem}.nd-body .lede{font-size:1.05rem;color:inherit;border:0;padding:0}
 .q-by{font-weight:700}
 .nd-foot{margin:1.2rem 0 0}
-@media (prefers-reduced-motion:reduce){.sticky,.note-dialog[open]{transition:none;animation:none}.sticky:hover,.sticky:focus-within{transform:rotate(var(--tilt,0deg))}}
+@media (prefers-reduced-motion:reduce){.sticky,.sticky-link,.note-dialog[open]{transition:none;animation:none}.sticky:hover,.sticky:focus-within{scale:1}}

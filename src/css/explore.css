@@ -55,8 +55,5 @@ iframe.demo{display:block;width:100%;border:0;background:#F5F0E5}
 .level{padding:.15rem .6rem;border-radius:999px;border:1px solid currentColor}
 .lv-beginner{color:#3f6b3a}.lv-intermediate{color:#8a5a14}.lv-advanced{color:#8a2f2a}
 .note-list{margin-top:0}
-.next-lesson{margin:1.2rem 0 0;font-weight:600}
-.next-lesson a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:none}
-.next-lesson a:hover{text-decoration:underline}
 .note-sum{font-size:var(--step-0);margin-bottom:.4rem}
 .ui-note:first-child{border-top:0;padding-top:0}

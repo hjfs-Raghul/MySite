@@ -43,6 +43,7 @@ challenges: |-
   Matching what you have to what a recipe needs was another puzzle. "Chicken" and "Chickens" should match, but "Coconut" should not match "Coconut oil", so matching goes from exact names to learned aliases to partial words, with a guard on words like oil, powder and flour. When duplicates exist, stock is pooled while cooking, and a merge tool combines items.
 lessons: |-
   Real screenshots from the phone found bugs that the unit tests could not, such as stock showing as 0 g when 500 g was in the pantry. Several features that sounded useful were removed once I used them, so short feedback loops mattered more than the original plan.
+apkUrl: https://github.com/hjfs-Raghul/KitchenMate/actions/runs/48778046034/artifacts/16518978620
 ---
 KitchenMate helps a household keep track of its kitchen without any account or internet. You add what you buy, and the app remembers when each purchase expires, how much is left, and what you usually run out of.
 

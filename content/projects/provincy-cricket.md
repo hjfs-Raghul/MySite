@@ -39,6 +39,7 @@ journey: |-
 challenges: |-
   Live scoring is driven by a pure domain function, ScoringEngine.replay(), that rebuilds match state from the sequence of balls. Scorecards and statistics use materialised Firestore counters.
 lessons: ''
+apkNote: 'In progress'
 ---
 Provincy Cricket is a React Native app for scoring cricket matches and managing tournaments, built on Expo and Firebase.
 

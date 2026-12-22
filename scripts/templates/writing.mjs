@@ -12,6 +12,9 @@ const CATS = [
   ['idea', 'Ideas'],
 ];
 const TILTS = [-2.2, 1.6, -1, 2.4, -1.8, 0.9, -2.6, 1.3];
+const DX = [0, 14, -10, 18, -14, 8, -6, 16];
+const DY = [0, 26, 8, -6, 30, 12, 22, -10];
+const WAVE = [6, 7.5, 5.5, 8, 6.5, 7, 5, 8.5];
 
 // Everything that can be pinned on the board: writing items plus ideas (the former Idea Vault).
 export function boardItems(ctx) {
@@ -27,9 +30,9 @@ function sticky(it, n, ctx) {
   const full = it.cat === 'article'
     ? html`<p class="lede">${it.summary}</p>`
     : html`${quote && it.author ? html`<p class="q-by">— ${it.author}</p>` : ''}<div class="prose">${raw(renderMarkdown(it.body || ''))}</div>`;
-  return html`<li class="sticky cat-${it.cat}" data-cat="${it.cat}" style="--tilt:${tilt}deg">
+  return html`<li class="sticky cat-${it.cat}" data-cat="${it.cat}" style="--tilt:${tilt}deg;--dx:${DX[n % DX.length]}px;--dy:${DY[n % DY.length]}px;--w:${WAVE[n % WAVE.length]}s;--d:-${(n * 1.3).toFixed(1)}s">
+    <span class="pin" aria-hidden="true"></span>
     <a class="sticky-link" href="${it.href}" data-open="${it.slug}" data-title="${it.title}" data-label="${label}" data-date="${it.date ? formatDate(it.date) : ''}">
-      <span class="pin" aria-hidden="true"></span>
       <span class="s-cat">${label}${it.cat === 'idea' && it.status ? html` · ${it.status}` : ''} ${draftBadge(it, ctx)}</span>
       ${quote
         ? html`<span class="s-quote">“${it.title}”</span>${it.author ? html`<span class="s-by">— ${it.author}</span>` : ''}`
