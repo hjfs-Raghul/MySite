@@ -1,11 +1,9 @@
 ---
-title: Example quick thought
 type: thought
-tags: ''
-date: 2026-12-15
+title: Example quick thought
 summary: A template for a quick thought. Delete or edit.
-cover: ''
+date: 2026-12-15
 featured: false
-published: false
+published: true
 ---
 A short observation goes here.
