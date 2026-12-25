@@ -19,7 +19,7 @@ export function projectsIndex(ctx) {
       : '';
 
   const main = html`
-  ${pageHead({ eyebrow: 'Projects', title: 'Things I have built', lede: 'Real implementation work only. Ideas and concepts live in Writing until they become something.' })}
+  ${pageHead({ title: 'Accidental Inventions' })}
   <section class="wrap" aria-label="Project list">
     <div class="filters" data-needs-js hidden data-filters>
       ${filterGroup('status', 'Statuses', statuses)}
@@ -35,7 +35,7 @@ export function projectsIndex(ctx) {
     <p class="muted">The public repositories behind these projects, and my contributions over the last month. Loaded in your browser from public GitHub data. If it can't load, the profile link below always works.</p>
     <div class="gh-block" data-gh-repos aria-live="polite"><p class="muted">Loading repositories…</p></div>
     <h3>Last 30 days</h3>
-    <div class="gh-block gh-heat" data-gh-heat aria-live="polite"><p class="muted">Loading heatmap…</p></div>
+    <div class="gh-block gh-heat" data-gh-heat aria-live="polite"><p class="muted">Loading activity…</p></div>
     <p class="more"><a href="https://github.com/${site.githubUser}" target="_blank" rel="noopener noreferrer">${site.githubUser} on GitHub</a></p>
   </section>`;
 

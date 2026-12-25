@@ -16,8 +16,9 @@ export function aboutPage(ctx) {
   const { site, about } = ctx;
   if (!about) return null;
   const main = html`
-  ${pageHead({ eyebrow: 'About', title: about.headline || 'The person behind the code' })}
+  ${pageHead({ title: 'User Not Fully Documented' })}
   <div class="wrap prose">
+    ${about.headline ? html`<h2 class="about-headline">${about.headline}</h2>` : ''}
     ${about.intro ? html`<p class="lede">${about.intro}</p>` : placeholder(ctx, 'Add an introduction.')}
     ${SECTIONS.map(([key, label]) => (about[key] ? html`<section><h2>${label}</h2>${raw(renderMarkdown(String(about[key])))}</section>` : ''))}
     ${about.body ? raw(renderMarkdown(about.body)) : ''}

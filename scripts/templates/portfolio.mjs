@@ -35,7 +35,7 @@ export function portfolioPage(ctx) {
   const current = ms.filter((m) => m.current).pop();
 
   const main = html`
-  ${pageHead({ eyebrow: 'Portfolio', title: `${site.name}`, lede: `${site.role}. ${career.intro || ''}` })}
+  ${pageHead({ title: 'The Making of the ME' })}
   <div class="wrap portfolio-actions">
     ${current ? html`<a class="btn" href="#${current.id}">Jump to current role</a>` : ''}
     ${linkedin ? html`<a class="btn btn-ghost" href="${linkedin.url}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}

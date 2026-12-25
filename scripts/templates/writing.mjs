@@ -57,7 +57,7 @@ export function writingIndex(ctx) {
   const present = CATS.filter(([k]) => items.some((i) => i.cat === k));
 
   const main = html`
-  ${pageHead({ eyebrow: 'Writing', title: 'The sticky note board', lede: 'Quotes, blogs, notes, thoughts and ideas, stuck on the wall by colour. Click a note to read it.' })}
+  ${pageHead({ title: 'Signals From My Head' })}
   <div class="wrap">
     <div class="legend" role="group" aria-label="Filter by category" data-needs-js hidden data-legend>
       <button type="button" class="chip is-on" data-cat="" aria-pressed="true">All</button>

@@ -72,7 +72,7 @@ export function exploreIndex(ctx) {
   if (ungrouped.length) groups.push(['More', ungrouped]);
 
   const main = html`
-  ${pageHead({ eyebrow: 'Explore', title: 'Learn UI code', lede: 'Short lessons on interface code. See it run, read the code, copy it.' })}
+  ${pageHead({ title: 'Walking through some codes' })}
   <div class="wrap explore lessons">
     ${notes.length
       ? html`<nav class="lesson-nav" aria-label="Lessons" data-lesson-nav>
@@ -105,7 +105,7 @@ export function exploreIndex(ctx) {
   ];
 
   return layout(ctx, {
-    title: 'Learn UI code',
+    title: 'Explore: learn UI code',
     description: `Short UI code lessons by ${site.name}: flip cards, glass effects, scroll-snap carousel, card-to-page transitions and more CSS and JavaScript, each with a live demo beside the code.`,
     path: '/explore/',
     pageId: 'explore',

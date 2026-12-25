@@ -3,11 +3,11 @@
   background:linear-gradient(180deg,#EBE5D8,#E5DECF);
   display:grid;gap:clamp(2rem,4vw,3rem) clamp(1.2rem,2.5vw,2rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));align-items:start}
 .sticky[hidden]{display:none}
-.cat-blog{--paper:#FFE27A;--fold:#E8C84F;--pin:#C2412D}
-.cat-note{--paper:#BFE0F5;--fold:#9CC6E3;--pin:#2D6AC2}
-.cat-thought{--paper:#FFC4D6;--fold:#EBA2BA;--pin:#7B3FC2}
-.cat-quote{--paper:#C9EBB5;--fold:#A9D493;--pin:#C2412D}
-.cat-idea{--paper:#FFB870;--fold:#EE9A45;--pin:#2D6AC2}
+.cat-blog{--paper:#FFF475;--fold:#E6D94A;--pin:#C2412D}
+.cat-note{--paper:#7DD6F5;--fold:#55B9DE;--pin:#2D6AC2}
+.cat-thought{--paper:#FF9FCB;--fold:#E87BAE;--pin:#7B3FC2}
+.cat-quote{--paper:#B8F07A;--fold:#93D653;--pin:#C2412D}
+.cat-idea{--paper:#FFB65C;--fold:#EE9632;--pin:#2D6AC2}
 
 /* The paper hangs from its top-left pin, so it sways from that corner like paper in a breeze. */
 .sticky{position:relative;rotate:var(--tilt,0deg);transform-origin:20px 14px;
@@ -42,7 +42,7 @@
 .legend .chip.is-on{background:var(--ink);color:var(--sand);border-color:var(--ink)}
 
 .note-dialog{width:min(40rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:1.4rem 1.6rem 1.6rem;border:0;border-radius:4px 4px 4px 26px/4px 4px 4px 12px;color:#2b2b24;
-  background:linear-gradient(165deg,rgba(255,255,255,.35),transparent 40%),var(--paper,#FFE27A);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:auto}
+  background:linear-gradient(165deg,rgba(255,255,255,.35),transparent 40%),var(--paper,#FFF475);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:auto}
 .note-dialog::backdrop{background:rgba(30,26,18,.55);backdrop-filter:blur(2px)}
 .note-dialog[open]{animation:noteIn .35s cubic-bezier(.2,1.2,.3,1)}
 @keyframes noteIn{from{opacity:0;transform:translateY(24px) rotate(-3deg) scale(.96)}}

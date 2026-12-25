@@ -48,7 +48,7 @@
 
 /* Tiles, cards: hard shadows and a stagger */
 [data-theme="crazy"] .section-grid{counter-reset:t}
-[data-theme="crazy"] .section-tile,[data-theme="crazy"] .card,[data-theme="crazy"] .ms,[data-theme="crazy"] .gh-repos li{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--surface)}
+[data-theme="crazy"] .section-tile,[data-theme="crazy"] .card,[data-theme="crazy"] .ms,[data-theme="crazy"] .gh-repos li,[data-theme="crazy"] .heat-stats li,[data-theme="crazy"] .bars-wrap{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--surface)}
 [data-theme="crazy"] .section-grid li:nth-child(odd) .section-tile{transform:rotate(-1.2deg)}
 [data-theme="crazy"] .section-grid li:nth-child(even) .section-tile{transform:rotate(1deg) translateY(14px)}
 [data-theme="crazy"] .section-grid li:nth-child(n) .section-tile:hover{transform:rotate(0) translate(-3px,-3px);box-shadow:10px 10px 0 var(--accent)}
