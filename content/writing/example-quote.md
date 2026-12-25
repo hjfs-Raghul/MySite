@@ -1,3 +1,4 @@
+---
 title: Life Lessons
 type: quote
 category: Lesson
@@ -6,3 +7,5 @@ summary: You cannot miss what you have never seen
 author: "@nobodynoticed_"
 featured: false
 published: true
+---
+You cannot miss what you have never seen
