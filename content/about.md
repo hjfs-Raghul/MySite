@@ -1,6 +1,6 @@
 ---
 title: About
-headline: Curious by nature. A developer by profession.
+headline: Curious by Nature. A Developer by Profession.
 intro: I'm Raghulkumar Arumugam, a software developer who enjoys exploring how things work, questioning how they could work better, and occasionally experimenting with ideas that have no obvious destination.
 published: true
 ---
