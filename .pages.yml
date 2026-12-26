@@ -77,6 +77,7 @@ content:
       - { name: personal_interests, label: Personal interests, type: rich-text }
       - { name: published, label: Published, type: boolean, default: false }
   - name: projects
+    filename: "{primary}.md"
     label: Projects
     type: collection
     path: content/projects
@@ -109,6 +110,7 @@ content:
       - { name: body, label: Overview, type: rich-text }
       - { name: published, label: Published (off = draft), type: boolean, default: false }
   - name: writing
+    filename: "{primary}.md"
     label: Writing (quotes, blogs, notes, thoughts, ideas)
     type: collection
     path: content/writing
@@ -127,6 +129,7 @@ content:
       - { name: featured, label: Show on the home page (Blog, Thought, Idea), type: boolean }
       - { name: published, label: Published (off = draft), type: boolean, default: false }
   - name: ui-notes
+    filename: "{primary}.md"
     label: Explore - UI lessons
     type: collection
     path: content/ui-notes
