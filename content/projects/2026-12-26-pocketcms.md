@@ -35,7 +35,7 @@ features:
 - Image upload and selection
 - Review changes, then publish in one commit
 - Warns before overwriting changes made elsewhere
-journey: I built it in stages, from project setup to GitHub sign-in, content editing, publishing and Pages CMS support. Testing each build on my phone led to a friendlier interface, a new logo and an image selector.
+journey: "I built it in multiple stages, from project setup to GitHub sign-in, content editing, publishing and Pages CMS support. Testing each build on my phone led to a friendlier interface, a new logo and an image selector."
 challenges: Editing a field must not damage the rest of the file, so only the changed text is replaced and the result is read again to verify it. Supporting any .pages.yml, not only my own, was the other big one.
 lessons: Real use on a phone found problems that unit tests missed, such as image lists showing as plain text boxes.
 published: true
